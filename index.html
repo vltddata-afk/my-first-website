@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Learning Institute | Computer & Career Courses</title>
+
+<meta name="description"
+content="Professional computer courses, career training and academic coaching. Learn practical skills and build your career.">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f7f9fc;
+    color:#172033;
+    line-height:1.6;
+}
+
+/* ================= HEADER ================= */
+
+.topbar{
+    background:#101828;
+    color:white;
+    padding:10px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+}
+
+.navbar{
+    background:white;
+    padding:16px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#155eef;
+}
+
+.logo span{
+    color:#101828;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#344054;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:#155eef;
+}
+
+.nav-btn{
+    background:#155eef;
+    color:white !important;
+    padding:11px 20px;
+    border-radius:8px;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:
+    linear-gradient(120deg,#eef4ff,#ffffff);
+    padding:90px 6%;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:50px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    background:#e0edff;
+    color:#155eef;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:58px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#155eef;
+}
+
+.hero p{
+    font-size:18px;
+    color:#667085;
+    max-width:650px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 24px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:#155eef;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#004eea;
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    background:white;
+    color:#155eef;
+    border:1px solid #155eef;
+}
+
+.btn-secondary:hover{
+    background:#eef4ff;
+}
+
+.hero-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(16,24,40,.12);
+}
+
+.hero-card h3{
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+.feature{
+    display:flex;
+    gap:15px;
+    margin:18px 0;
+}
+
+.feature-icon{
+    width:45px;
+    height:45px;
+    border-radius:10px;
+    background:#e0edff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.feature h4{
+    margin-bottom:3px;
+}
+
+.feature p{
+    margin:0;
+    font-size:14px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    background:#155eef;
+    color:white;
+    padding:35px 6%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+}
+
+.stat h2{
+    font-size:38px;
+}
+
+.stat p{
+    opacity:.9;
+}
+
+/* ================= COMMON ================= */
+
+.section{
+    padding:85px 6%;
+}
+
+.section-title{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 50px;
+}
+
+.section-title .small{
+    color:#155eef;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.section-title p{
+    color:#667085;
+}
+
+/* ================= COURSES ================= */
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.course-card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    border:1px solid #eaecf0;
+    transition:.25s;
+}
+
+.course-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 15px 35px rgba(16,24,40,.1);
+}
+
+.course-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.course-card h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.course-card p{
+    color:#667085;
+    margin-bottom:20px;
+}
+
+.course-info{
+    display:flex;
+    justify-content:space-between;
+    border-top:1px solid #eaecf0;
+    padding-top:15px;
+    margin-top:15px;
+    color:#475467;
+    font-size:14px;
+}
+
+.course-link{
+    display:inline-block;
+    margin-top:20px;
+    color:#155eef;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    background:white;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-box{
+    background:#f2f6ff;
+    padding:35px;
+    border-radius:20px;
+}
+
+.about-box h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.about-box p{
+    color:#667085;
+}
+
+.about-list{
+    list-style:none;
+    margin-top:25px;
+}
+
+.about-list li{
+    margin:14px 0;
+    font-weight:600;
+}
+
+.about-list li::before{
+    content:"✓";
+    color:#155eef;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+/* ================= WHY US ================= */
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.why-card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    border:1px solid #eaecf0;
+}
+
+.why-card span{
+    font-size:35px;
+}
+
+.why-card h3{
+    margin:15px 0 8px;
+}
+
+/* ================= PROCESS ================= */
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.process-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #eaecf0;
+    position:relative;
+}
+
+.process-number{
+    font-size:40px;
+    font-weight:900;
+    color:#dbe8ff;
+}
+
+.process-card h3{
+    margin:10px 0;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    margin:0 6% 80px;
+    padding:60px;
+    background:#101828;
+    color:white;
+    border-radius:25px;
+    text-align:center;
+}
+
+.cta h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    color:#d0d5dd;
+    max-width:650px;
+    margin:0 auto 25px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:#101828;
+    color:white;
+    padding:40px;
+    border-radius:20px;
+}
+
+.contact-info h2{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.contact-item{
+    margin:22px 0;
+}
+
+.contact-item strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.contact-item span{
+    color:#d0d5dd;
+}
+
+.contact-form{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    border:1px solid #eaecf0;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #d0d5dd;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+    border-color:#155eef;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#101828;
+    color:white;
+    padding:50px 6% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.footer-grid h3{
+    margin-bottom:15px;
+}
+
+.footer-grid p{
+    color:#98a2b3;
+}
+
+.footer-links{
+    list-style:none;
+}
+
+.footer-links li{
+    margin:10px 0;
+}
+
+.footer-links a{
+    color:#98a2b3;
+    text-decoration:none;
+}
+
+.footer-links a:hover{
+    color:white;
+}
+
+.copyright{
+    border-top:1px solid #344054;
+    padding-top:20px;
+    text-align:center;
+    color:#98a2b3;
+}
+
+/* ================= WHATSAPP ================= */
+
+.whatsapp{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:58px;
+    height:58px;
+    background:#25D366;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    text-decoration:none;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    z-index:2000;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+        gap:25px;
+    }
+
+    .courses{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .why-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .process{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-grid,
+    .contact{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    .topbar{
+        display:none;
+    }
+
+    .navbar{
+        padding:15px 5%;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        right:0;
+        background:white;
+        display:none;
+        flex-direction:column;
+        padding:25px;
+        box-shadow:0 10px 20px rgba(0,0,0,.1);
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hero{
+        padding:60px 5%;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .section{
+        padding:65px 5%;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+        padding:30px 5%;
+    }
+
+    .stat h2{
+        font-size:30px;
+    }
+
+    .courses,
+    .why-grid,
+    .process{
+        grid-template-columns:1fr;
+    }
+
+    .cta{
+        margin:0 5% 60px;
+        padding:40px 20px;
+    }
+
+    .cta h2{
+        font-size:30px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-form,
+    .contact-info{
+        padding:25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+    <div>🎓 Admissions Open 2026</div>
+    <div>📞 Call: +91-XXXXXXXXXX</div>
+</div>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        MY<span>LEARN</span>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#process">Admission</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+        <li>
+            <a href="#contact" class="nav-btn">Enroll Now</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div>
+
+        <span class="badge">
+            🚀 Admissions Open — 2026
+        </span>
+
+        <h1>
+            Learn Skills.
+            <span>Build Your Career.</span>
+        </h1>
+
+        <p>
+            Learn practical computer skills, professional courses
+            and career-focused programs with expert guidance,
+            live projects and industry-ready training.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#contact" class="btn btn-primary">
+                Book Free Demo →
+            </a>
+
+            <a href="#courses" class="btn btn-secondary">
+                Explore Courses
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <h3>Why Students Choose Us</h3>
+
+        <div class="feature">
+
+            <div class="feature-icon">💻</div>
+
+            <div>
+                <h4>Practical Training</h4>
+                <p>Learn through real projects and practical work.</p>
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🎓</div>
+
+            <div>
+                <h4>Professional Courses</h4>
+                <p>Industry-focused courses for beginners and professionals.</p>
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">💼</div>
+
+            <div>
+                <h4>Career Support</h4>
+                <p>Guidance for jobs, freelancing and career growth.</p>
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">👨‍🏫</div>
+
+            <div>
+                <h4>Expert Faculty</h4>
+                <p>Learn from experienced trainers and mentors.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>1500+</h2>
+        <p>Students Trained</p>
+    </div>
+
+    <div class="stat">
+        <h2>40+</h2>
+        <p>Live Projects</p>
+    </div>
+
+    <div class="stat">
+        <h2>12+</h2>
+        <p>Expert Trainers</p>
+    </div>
+
+    <div class="stat">
+        <h2>94%</h2>
+        <p>Success Rate</p>
+    </div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section class="section" id="courses">
+
+    <div class="section-title">
+
+        <div class="small">Our Courses</div>
+
+        <h2>
+            Skills That Can Build Your Career
+        </h2>
+
+        <p>
+            Choose a course, learn practical skills and
+            build real-world projects.
+        </p>
+
+    </div>
+
+
+    <div class="courses">
+
+
+        <div class="course-card">
+
+            <div class="course-icon">💻</div>
+
+            <h3>ADCA Computer Course</h3>
+
+            <p>
+                Complete computer application course covering
+                MS Office, Internet, Tally and more.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 12 Months</span>
+                <span>🎓 Certificate</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">📊</div>
+
+            <h3>Data Analyst</h3>
+
+            <p>
+                Learn Excel, SQL, Python and Power BI with
+                practical data analysis projects.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 6 Months</span>
+                <span>💼 Job Ready</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">🌐</div>
+
+            <h3>Web Design & Development</h3>
+
+            <p>
+                Learn HTML, CSS and JavaScript and create
+                professional responsive websites.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 6 Months</span>
+                <span>🚀 Projects</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">📒</div>
+
+            <h3>Tally Prime + GST</h3>
+
+            <p>
+                Learn accounting, GST, payroll, invoicing
+                and business accounting.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 3 Months</span>
+                <span>📈 Career</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">🎨</div>
+
+            <h3>Graphic Design</h3>
+
+            <p>
+                Learn Photoshop, Canva, branding and
+                professional design techniques.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 3 Months</span>
+                <span>🎨 Portfolio</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">🤖</div>
+
+            <h3>AI Tools & Digital Marketing</h3>
+
+            <p>
+                Learn AI tools, content creation, SEO,
+                digital marketing and automation.
+            </p>
+
+            <div class="course-info">
+                <span>⏱ 2 Months</span>
+                <span>🔥 Trending</span>
+            </div>
+
+            <a href="#contact" class="course-link">
+                Get Details →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="about-grid">
+
+        <div class="about-box">
+
+            <h3>
+                More Than Just Classes
+            </h3>
+
+            <p>
+                Our mission is to provide practical,
+                affordable and career-focused education
+                so students can confidently enter the
+                professional world.
+            </p>
+
+            <ul class="about-list">
+
+                <li>Practical Project-Based Learning</li>
+                <li>Experienced Trainers</li>
+                <li>Small Batch Personal Attention</li>
+                <li>Career Guidance</li>
+                <li>Certificate Programs</li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <div class="section-title" style="text-align:left;margin:0 0 25px 0">
+
+                <div class="small">
+                    Our Mission
+                </div>
+
+                <h2>
+                    Learn Today.
+                    Grow Tomorrow.
+                </h2>
+
+                <p>
+                    We believe education should not be limited
+                    to theory. Students should learn how to
+                    actually use their skills in the real world.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <h3>🎯 Our Aim</h3>
+
+                <p>
+                    Help students develop practical skills,
+                    confidence and career opportunities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY US -->
+
+<section class="section" id="why">
+
+    <div class="section-title">
+
+        <div class="small">Why Choose Us</div>
+
+        <h2>
+            A Trusted Learning Partner
+        </h2>
+
+        <p>
+            We focus on skills, practical learning and
+            student growth.
+        </p>
+
+    </div>
+
+
+    <div class="why-grid">
+
+        <div class="why-card">
+
+            <span>👨‍🏫</span>
+
+            <h3>Expert Trainers</h3>
+
+            <p>
+                Learn from experienced teachers who
+                understand practical industry requirements.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>💻</span>
+
+            <h3>Live Projects</h3>
+
+            <p>
+                Build real projects that can become part
+                of your portfolio.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>🎓</span>
+
+            <h3>Certification</h3>
+
+            <p>
+                Complete your course and receive a
+                professional course certificate.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>💼</span>
+
+            <h3>Career Guidance</h3>
+
+            <p>
+                Get guidance for jobs, interviews,
+                freelancing and career growth.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>📱</span>
+
+            <h3>Flexible Learning</h3>
+
+            <p>
+                Morning and evening batches for students
+                and working professionals.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>🏆</span>
+
+            <h3>Result Focused</h3>
+
+            <p>
+                Our focus is on practical knowledge and
+                measurable student progress.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMISSION PROCESS -->
+
+<section class="section" id="process">
+
+    <div class="section-title">
+
+        <div class="small">Admission Process</div>
+
+        <h2>
+            Simple & Easy Enrollment
+        </h2>
+
+        <p>
+            Start your learning journey in four simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="process">
+
+        <div class="process-card">
+
+            <div class="process-number">01</div>
+
+            <h3>Free Demo</h3>
+
+            <p>
+                Attend a demo class and understand our
+                teaching method.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">02</div>
+
+            <h3>Choose Course</h3>
+
+            <p>
+                Select the course according to your
+                career goal.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">03</div>
+
+            <h3>Enrollment</h3>
+
+            <p>
+                Complete registration and receive your
+                course schedule.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">04</div>
+
+            <h3>Start Learning</h3>
+
+            <p>
+                Attend classes, complete projects and
+                build your career.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        Ready to Start Your Career?
+    </h2>
+
+    <p>
+        Book a free demo class and discover which
+        course is right for you.
+    </p>
+
+    <a href="#contact" class="btn btn-primary">
+        Book Free Demo →
+    </a>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+    <div class="section-title">
+
+        <div class="small">Contact Us</div>
+
+        <h2>
+            Let's Talk About Your Future
+        </h2>
+
+        <p>
+            Fill the form and our team will contact you.
+        </p>
+
+    </div>
+
+
+    <div class="contact">
+
+
+        <div class="contact-info">
+
+            <h2>
+                Visit Our Institute
+            </h2>
+
+            <div class="contact-item">
+
+                <strong>📍 Address</strong>
+
+                <span>
+                    Your Institute Address,
+                    Your City, India
+                </span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>📞 Phone</strong>
+
+                <span>
+                    +91-XXXXXXXXXX
+                </span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>📧 Email</strong>
+
+                <span>
+                    info@example.com
+                </span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>🕐 Opening Hours</strong>
+
+                <span>
+                    Monday – Saturday: 9 AM – 8 PM
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-form">
+
+            <form onsubmit="submitForm(event)">
+
+                <div class="input-group">
+
+                    <label>Your Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="+91 XXXXX XXXXX"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Select Course</label>
+
+                    <select id="course">
+
+                        <option>Select a course</option>
+
+                        <option>ADCA</option>
+
+                        <option>Data Analyst</option>
+
+                        <option>Web Development</option>
+
+                        <option>Tally + GST</option>
+
+                        <option>Graphic Design</option>
+
+                        <option>AI & Digital Marketing</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Message</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="border:none;width:100%;cursor:pointer"
+                >
+                    Send Enquiry →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+
+        <div>
+
+            <div class="logo" style="color:white">
+                MY<span style="color:#98a2b3">LEARN</span>
+            </div>
+
+            <p style="margin-top:15px">
+                Empowering students with practical
+                computer skills, professional training
+                and career-focused education.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Courses</h3>
+
+            <ul class="footer-links">
+
+                <li><a href="#courses">ADCA</a></li>
+                <li><a href="#courses">Data Analyst</a></li>
+                <li><a href="#courses">Web Development</a></li>
+                <li><a href="#courses">Tally + GST</a></li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <ul class="footer-links">
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <ul class="footer-links">
+
+                <li>📞 +91-XXXXXXXXXX</li>
+                <li>📧 info@example.com</li>
+                <li>📍 Your City, India</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 My Learning Institute.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+    class="whatsapp"
+    href="https://wa.me/91XXXXXXXXXX"
+    target="_blank"
+    title="Chat on WhatsApp"
+>
+    💬
+</a>
+
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    const menu = document.getElementById("navLinks");
+
+    menu.classList.toggle("active");
+
+}
+
+
+/* CONTACT FORM */
+
+function submitForm(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const course =
+        document.getElementById("course").value;
+
+    alert(
+        "Thank you " +
+        name +
+        "! Your enquiry has been received.\\n\\n" +
+        "Mobile: " +
+        phone +
+        "\\nCourse: " +
+        course
+    );
+
+}
+
+
+/* CLOSE MOBILE MENU AFTER CLICK */
+
+document.querySelectorAll(".nav-links a").forEach(
+    function(link){
+
+        link.addEventListener("click", function(){
+
+            document
+            .getElementById("navLinks")
+            .classList.remove("active");
+
+        });
+
+    }
+);
+
+</script>
+
+</body>
+</html>
