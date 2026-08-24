@@ -4,540 +4,746 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Excel Assistant</title>
+<title>My Personal Excel Work Chatbot</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f3f6f9;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
 }
-
-.chat-container {
-    width: 95%;
-    max-width: 900px;
-    height: 90vh;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* HEADER */
 
 .header {
-    background: #107c41;
+    background: #111827;
     color: white;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.header h1 {
+    padding: 18px 25px;
     font-size: 22px;
+    font-weight: bold;
 }
 
-.status {
-    font-size: 13px;
+.container {
+    display: flex;
+    height: calc(100vh - 65px);
+}
+
+/* LEFT MENU */
+
+.sidebar {
+    width: 250px;
+    background: #1f2937;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #374151;
+    color: white;
+    text-align: left;
+}
+
+.menu-btn:hover {
+    background: #4b5563;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+input {
+    padding: 10px;
+    width: 100%;
+    margin: 7px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #111827;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 9px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f3f4f6;
 }
 
 /* CHAT */
 
-.chat-box {
-    flex: 1;
-    padding: 20px;
+.chat {
+    height: 250px;
     overflow-y: auto;
-    background: #f8fafb;
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: #fafafa;
 }
 
 .message {
-    max-width: 75%;
-    padding: 12px 15px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    line-height: 1.5;
-    white-space: pre-wrap;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 7px;
 }
 
 .bot {
-    background: #e8f5e9;
-    color: #222;
-    align-self: flex-start;
+    background: #e5e7eb;
 }
 
 .user {
-    background: #107c41;
-    color: white;
-    margin-left: auto;
-}
-
-/* INPUT */
-
-.input-area {
-    padding: 12px;
-    border-top: 1px solid #ddd;
-    display: flex;
-    gap: 10px;
-}
-
-.input-area input {
-    flex: 1;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    outline: none;
-}
-
-button {
-    border: none;
-    border-radius: 8px;
-    padding: 12px 18px;
-    cursor: pointer;
-}
-
-.send-btn {
-    background: #107c41;
-    color: white;
-}
-
-.file-btn {
-    background: #eee;
-}
-
-button:hover {
-    opacity: 0.85;
-}
-
-/* QUICK BUTTONS */
-
-.quick-buttons {
-    padding: 10px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    border-top: 1px solid #ddd;
-}
-
-.quick-buttons button {
-    background: #e9f1ec;
-    color: #107c41;
+    background: #dbeafe;
+    text-align: right;
 }
 </style>
 </head>
 
 <body>
 
-<div class="chat-container">
+<div class="header">
+    🤖 My Personal Excel Work Chatbot
+</div>
 
-    <div class="header">
-        <div>
-            <h1>📊 Excel Assistant</h1>
-            <div class="status">Online • Excel Only</div>
-        </div>
-    </div>
+<div class="container">
 
-    <div class="chat-box" id="chatBox">
+<!-- SIDEBAR -->
 
-        <div class="message bot">
-            👋 Hello!
+<div class="sidebar">
 
-            Main aapka Excel Assistant hoon.
+<h3>WORK MENU</h3>
 
-            Main sirf Excel-related kaam mein help karunga.
+<button class="menu-btn" onclick="showActivation()">
+📊 Activation Data
+</button>
 
-            Aap pooch sakte ho:
-            • Excel Formula
-            • XLOOKUP / VLOOKUP
-            • SUMIF / COUNTIF
-            • Duplicate Removal
-            • Data Cleaning
-            • VBA
-            • Excel Dashboard
-            • Printing / Formatting
-            • Excel Data Analysis
-        </div>
+<button class="menu-btn" onclick="showOCR()">
+📷 Image → IMEI / ICCID
+</button>
 
-    </div>
+<button class="menu-btn" onclick="showChat()">
+💬 Chatbot
+</button>
 
-    <div class="quick-buttons">
+<button class="menu-btn" onclick="downloadExcel()">
+📥 Download Excel
+</button>
 
-        <button onclick="quickMessage('XLOOKUP formula samjhao')">
-            XLOOKUP
-        </button>
+</div>
 
-        <button onclick="quickMessage('Duplicate remove kaise kare')">
-            Duplicate
-        </button>
 
-        <button onclick="quickMessage('SUMIF formula batao')">
-            SUMIF
-        </button>
+<!-- MAIN -->
 
-        <button onclick="quickMessage('Excel VBA kya hai')">
-            VBA
-        </button>
+<div class="main">
 
-        <button onclick="quickMessage('Excel dashboard kaise banaye')">
-            Dashboard
-        </button>
+<!-- ACTIVATION -->
 
-    </div>
+<div id="activationSection" class="card">
 
-    <div class="input-area">
+<h2>📊 Activation Data</h2>
 
-        <input
-            type="text"
-            id="userInput"
-            placeholder="Ask Excel related question..."
-            onkeydown="handleEnter(event)"
-        >
+<p>
+Enter your activation messages below.
+</p>
 
-        <input
-            type="file"
-            id="excelFile"
-            accept=".xlsx,.xls,.csv"
-            hidden
-            onchange="uploadFile()"
-        >
+<textarea id="activationInput"
+placeholder="Example:
 
-        <button
-            class="file-btn"
-            onclick="document.getElementById('excelFile').click()">
-            📎 Excel
-        </button>
+ECOGAS 24 MONTHS 20 SIM NANDLAL RJ 20696
+JSD 25 MONTHS 10 SIM SK INFOTECH
+VLTD 12 MONTHS TOPUP 1 SIM SYN GGN"></textarea>
 
-        <button
-            class="send-btn"
-            onclick="sendMessage()">
-            Send
-        </button>
+<br>
 
-    </div>
+<button onclick="processActivation()">
+Process Data
+</button>
+
+<button onclick="downloadExcel()">
+Download Excel
+</button>
+
+<div class="table-container">
+
+<table id="activationTable">
+
+<thead>
+
+<tr>
+<th>ECOGAS/JS/VLTD</th>
+<th>PARTY NAME</th>
+<th>SIM COUNT</th>
+<th>VALIDITY</th>
+<th>DATE</th>
+<th>REQUESTID</th>
+<th>DATE WISE</th>
+</tr>
+
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- OCR -->
+
+<div id="ocrSection" class="card" style="display:none">
+
+<h2>📷 Image → IMEI / ICCID</h2>
+
+<input type="file"
+id="imageInput"
+accept="image/*">
+
+<button onclick="extractOCR()">
+Extract Text
+</button>
+
+<h3>OCR Result</h3>
+
+<textarea id="ocrResult"></textarea>
+
+<button onclick="extractIMEI()">
+Find IMEI
+</button>
+
+<button onclick="extractICCID()">
+Find ICCID
+</button>
+
+<h3>Detected IMEI</h3>
+
+<textarea id="imeiResult"></textarea>
+
+<h3>Detected ICCID</h3>
+
+<textarea id="iccidResult"></textarea>
+
+</div>
+
+
+<!-- CHATBOT -->
+
+<div id="chatSection" class="card" style="display:none">
+
+<h2>💬 Personal Work Chatbot</h2>
+
+<div id="chat" class="chat">
+
+<div class="message bot">
+Hello! I can help you with Excel work, activation data,
+IMEI and ICCID extraction.
+</div>
+
+</div>
+
+<input id="chatInput"
+placeholder="Type command...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</div>
 
 </div>
 
 
 <script>
 
-function addMessage(text, type) {
+let activationData = [];
 
-    const chatBox = document.getElementById("chatBox");
 
-    const message = document.createElement("div");
+/* ---------------------------
+   SECTION CONTROL
+--------------------------- */
 
-    message.className = "message " + type;
+function showActivation() {
 
-    message.innerText = text;
+    document.getElementById("activationSection").style.display = "block";
+    document.getElementById("ocrSection").style.display = "none";
+    document.getElementById("chatSection").style.display = "none";
 
-    chatBox.appendChild(message);
-
-    chatBox.scrollTop = chatBox.scrollHeight;
 }
 
+
+function showOCR() {
+
+    document.getElementById("activationSection").style.display = "none";
+    document.getElementById("ocrSection").style.display = "block";
+    document.getElementById("chatSection").style.display = "none";
+
+}
+
+
+function showChat() {
+
+    document.getElementById("activationSection").style.display = "none";
+    document.getElementById("ocrSection").style.display = "none";
+    document.getElementById("chatSection").style.display = "block";
+
+}
+
+
+/* ---------------------------
+   ACTIVATION PROCESSING
+--------------------------- */
+
+function processActivation() {
+
+    let text = document.getElementById("activationInput").value;
+
+    let lines = text.split("\n");
+
+    activationData = [];
+
+    lines.forEach(line => {
+
+        line = line.trim();
+
+        if (!line) return;
+
+        let upper = line.toUpperCase();
+
+        let product = "";
+
+        if (upper.includes("ECOGAS")) {
+            product = "ECOGAS";
+        }
+        else if (upper.includes("JSD") || upper.includes("JS")) {
+            product = "JS";
+        }
+        else if (upper.includes("VLTD")) {
+            product = "VLTD";
+        }
+
+        /* SIM COUNT */
+
+        let simMatch = upper.match(/(\d+)\s*SIM/);
+
+        let simCount = simMatch
+            ? simMatch[1]
+            : "";
+
+        /* VALIDITY */
+
+        let validityMatch =
+            upper.match(/(\d+)\s*(MONTHS?|YEAR|YEARS)/);
+
+        let validity = "";
+
+        if (validityMatch) {
+
+            validity =
+                validityMatch[1] +
+                " " +
+                validityMatch[2];
+
+        }
+
+        /* REQUEST ID */
+
+        let numbers = upper.match(/\b\d{4,}\b/g);
+
+        let requestID = "";
+
+        if (numbers) {
+            requestID = numbers[numbers.length - 1];
+        }
+
+        /* PARTY NAME */
+
+        let party = upper;
+
+        party = party
+            .replace(/ECOGAS/g, "")
+            .replace(/JSD/g, "")
+            .replace(/\bJS\b/g, "")
+            .replace(/VLTD/g, "")
+            .replace(/\d+\s*MONTHS?/g, "")
+            .replace(/\d+\s*YEARS?/g, "")
+            .replace(/\d+\s*YEAR/g, "")
+            .replace(/\d+\s*SIM/g, "")
+            .replace(/TOPUP/g, "")
+            .replace(/\b\d{4,}\b/g, "")
+            .trim();
+
+        /* DATE */
+
+        let today = new Date();
+
+        let date =
+            String(today.getDate()).padStart(2,"0") +
+            "-" +
+            String(today.getMonth()+1).padStart(2,"0") +
+            "-" +
+            today.getFullYear();
+
+        activationData.push({
+
+            product: product,
+
+            party: party,
+
+            simCount: simCount,
+
+            validity: validity,
+
+            date: date,
+
+            requestID: requestID,
+
+            dateWise: date
+
+        });
+
+    });
+
+
+    displayActivation();
+
+}
+
+
+/* ---------------------------
+   DISPLAY TABLE
+--------------------------- */
+
+function displayActivation() {
+
+    let tbody =
+        document.querySelector("#activationTable tbody");
+
+    tbody.innerHTML = "";
+
+    activationData.forEach(row => {
+
+        let tr = document.createElement("tr");
+
+        tr.innerHTML = `
+
+        <td>${row.product}</td>
+
+        <td>${row.party}</td>
+
+        <td>${row.simCount}</td>
+
+        <td>${row.validity}</td>
+
+        <td>${row.date}</td>
+
+        <td>${row.requestID}</td>
+
+        <td>${row.dateWise}</td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+/* ---------------------------
+   DOWNLOAD EXCEL
+--------------------------- */
+
+function downloadExcel() {
+
+    if (activationData.length === 0) {
+
+        alert("Please process activation data first.");
+
+        return;
+
+    }
+
+
+    let excelData = activationData.map(row => ({
+
+        "ECOGAS/JS/VLTD": row.product,
+
+        "PARTY NAME": row.party,
+
+        "SIM COUNT": row.simCount,
+
+        "VALIDITY": row.validity,
+
+        "DATE": row.date,
+
+        "REQUESTID": row.requestID,
+
+        "DATE WISE": row.dateWise
+
+    }));
+
+
+    let worksheet =
+        XLSX.utils.json_to_sheet(excelData);
+
+
+    let workbook =
+        XLSX.utils.book_new();
+
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Activation Data"
+    );
+
+
+    XLSX.writeFile(
+        workbook,
+        "Activation_Data.xlsx"
+    );
+
+}
+
+
+/* ---------------------------
+   OCR
+--------------------------- */
+
+async function extractOCR() {
+
+    let file =
+        document.getElementById("imageInput").files[0];
+
+    if (!file) {
+
+        alert("Please select an image.");
+
+        return;
+
+    }
+
+
+    document.getElementById("ocrResult").value =
+        "Reading image...";
+
+
+    const result =
+        await Tesseract.recognize(
+            file,
+            "eng"
+        );
+
+
+    document.getElementById("ocrResult").value =
+        result.data.text;
+
+}
+
+
+/* ---------------------------
+   IMEI EXTRACTION
+--------------------------- */
+
+function extractIMEI() {
+
+    let text =
+        document.getElementById("ocrResult").value;
+
+    let imeis =
+        text.match(/\b\d{15}\b/g) || [];
+
+    document.getElementById("imeiResult").value =
+        [...new Set(imeis)].join("\n");
+
+}
+
+
+/* ---------------------------
+   ICCID EXTRACTION
+--------------------------- */
+
+function extractICCID() {
+
+    let text =
+        document.getElementById("ocrResult").value;
+
+    let iccids =
+        text.match(/\b\d{18,22}\b/g) || [];
+
+    document.getElementById("iccidResult").value =
+        [...new Set(iccids)].join("\n");
+
+}
+
+
+/* ---------------------------
+   CHATBOT
+--------------------------- */
 
 function sendMessage() {
 
-    const input = document.getElementById("userInput");
+    let input =
+        document.getElementById("chatInput");
 
-    const question = input.value.trim();
+    let message =
+        input.value.trim();
 
-    if (question === "") {
-        return;
-    }
+    if (!message) return;
 
-    addMessage(question, "user");
+
+    let chat =
+        document.getElementById("chat");
+
+
+    chat.innerHTML += `
+        <div class="message user">
+            ${message}
+        </div>
+    `;
+
+
+    let reply = getBotReply(message);
+
+
+    chat.innerHTML += `
+        <div class="message bot">
+            ${reply}
+        </div>
+    `;
+
 
     input.value = "";
 
-    setTimeout(() => {
-
-        const answer = excelBot(question);
-
-        addMessage(answer, "bot");
-
-    }, 400);
-}
-
-
-function quickMessage(text) {
-
-    document.getElementById("userInput").value = text;
-
-    sendMessage();
+    chat.scrollTop = chat.scrollHeight;
 
 }
 
 
-function handleEnter(event) {
+/* ---------------------------
+   BOT COMMANDS
+--------------------------- */
 
-    if (event.key === "Enter") {
+function getBotReply(message) {
 
-        sendMessage();
-
-    }
-
-}
-
-
-function uploadFile() {
-
-    const fileInput = document.getElementById("excelFile");
-
-    const file = fileInput.files[0];
-
-    if (!file) {
-        return;
-    }
-
-    addMessage(
-        "📁 File uploaded: " + file.name,
-        "user"
-    );
-
-    setTimeout(() => {
-
-        addMessage(
-            "Excel file receive ho gayi hai.\n\n" +
-            "Abhi basic version mein file analysis connected nahi hai.\n\n" +
-            "Next version mein main:\n" +
-            "• Excel rows read karunga\n" +
-            "• Duplicate check karunga\n" +
-            "• Columns identify karunga\n" +
-            "• Data clean karunga\n" +
-            "• New Excel file bana sakunga",
-            "bot"
-        );
-
-    }, 500);
-
-}
+    let msg =
+        message.toLowerCase();
 
 
-function excelBot(question) {
+    if (
+        msg.includes("excel") ||
+        msg.includes("activation")
+    ) {
 
-    const q = question.toLowerCase();
+        showActivation();
 
-
-    /* EXCEL CHECK */
-
-    const excelWords = [
-        "excel",
-        "formula",
-        "vlookup",
-        "xlookup",
-        "sumif",
-        "countif",
-        "pivot",
-        "vba",
-        "worksheet",
-        "spreadsheet",
-        "column",
-        "row",
-        "cell",
-        "duplicate",
-        "dashboard",
-        "filter",
-        "sort",
-        "lookup",
-        "csv",
-        "xls",
-        "xlsx"
-    ];
-
-
-    const isExcelQuestion =
-        excelWords.some(word => q.includes(word));
-
-
-    if (!isExcelQuestion) {
-
-        return "❌ Main sirf Excel-related work ke liye bana hoon.\n\n" +
-               "Please Excel ka question poochiye.\n\n" +
-               "Example:\n" +
-               "• Duplicate kaise remove kare?\n" +
-               "• XLOOKUP formula do\n" +
-               "• Excel dashboard kaise banaye?\n" +
-               "• VBA code do";
+        return "Activation Data section open kar diya. Aap apna activation data paste karke Process Data par click karein.";
 
     }
 
 
-    /* XLOOKUP */
+    if (
+        msg.includes("imei") ||
+        msg.includes("iccid") ||
+        msg.includes("image")
+    ) {
 
-    if (q.includes("xlookup")) {
+        showOCR();
 
-        return `XLOOKUP ka basic formula:
-
-=XLOOKUP(A2,D:D,E:E,"Not Found")
-
-Example:
-
-A2 = Customer Name
-D:D = Search Column
-E:E = Result Column
-
-Agar A2 ka naam D column mein milega,
-to E column ka corresponding result milega.`;
+        return "Image → IMEI / ICCID section open kar diya. Image upload karke Extract Text karein.";
 
     }
 
 
-    /* VLOOKUP */
+    if (
+        msg.includes("download")
+    ) {
 
-    if (q.includes("vlookup")) {
+        downloadExcel();
 
-        return `VLOOKUP example:
-
-=VLOOKUP(A2,D:E,2,FALSE)
-
-Meaning:
-
-A2 = Search value
-D:E = Table
-2 = Result column
-FALSE = Exact Match`;
+        return "Excel download process start kar diya.";
 
     }
 
 
-    /* SUMIF */
+    if (
+        msg.includes("hello") ||
+        msg.includes("hi")
+    ) {
 
-    if (q.includes("sumif")) {
-
-        return `SUMIF example:
-
-=SUMIF(A:A,"Delhi",B:B)
-
-Meaning:
-
-A column mein "Delhi" search hoga
-aur B column ki matching values ka total milega.`;
+        return "Hello! Main aapke Excel, activation, IMEI aur ICCID work ke liye ready hoon.";
 
     }
 
 
-    /* COUNTIF */
-
-    if (q.includes("countif")) {
-
-        return `COUNTIF example:
-
-=COUNTIF(A:A,"Apple")
-
-Ye A column mein "Apple" kitni baar hai
-wo count karega.`;
-
-    }
-
-
-    /* DUPLICATE */
-
-    if (q.includes("duplicate")) {
-
-        return `Duplicate remove karne ke liye:
-
-1. Data select karo
-2. Data tab open karo
-3. Remove Duplicates select karo
-4. Required columns select karo
-5. OK press karo
-
-Agar aapko SAME DATE ke andar duplicate remove karna hai
-lekin DIFFERENT DATE ki entry rakhni hai,
-to custom formula/VBA use kar sakte hain.`;
-
-    }
-
-
-    /* VBA */
-
-    if (q.includes("vba")) {
-
-        return `Excel VBA ka use automation ke liye hota hai.
-
-Example:
-
-Sub HelloExcel()
-
-    MsgBox "Hello Excel!"
-
-End Sub
-
-VBA se aap:
-• Automatic reports
-• Data cleaning
-• Duplicate removal
-• Formatting
-• Buttons
-• File creation
-• Automation
-
-kar sakte ho.`;
-
-    }
-
-
-    /* DASHBOARD */
-
-    if (q.includes("dashboard")) {
-
-        return `Excel Dashboard banane ka basic process:
-
-1. Raw Data
-2. Data Cleaning
-3. Pivot Table
-4. Pivot Chart
-5. Slicers
-6. KPI Cards
-7. Dashboard Layout
-
-Aapka dashboard automatic bhi banaya ja sakta hai.`;
-
-    }
-
-
-    /* FORMULA */
-
-    if (q.includes("formula")) {
-
-        return `Formula banane ke liye mujhe ye batao:
-
-1. Aapke columns ka naam
-2. Aapko kya result chahiye
-3. Example data
-
-Example:
-
-A = Party Name
-B = SIM Count
-C = Validity
-
-Question:
-"Party-wise total SIM count chahiye"
-
-Main exact formula de dunga.`;
-
-    }
-
-
-    return `✅ Ye Excel-related question hai.
-
-Main aapki help kar sakta hoon.
-
-Please thoda detail mein batao ki Excel mein
-exactly kya result chahiye.`;
+    return "Main ye kaam kar sakta hoon: Activation Data → Excel, Image → IMEI/ICCID, duplicate checking aur date-wise summary.";
 
 }
 
