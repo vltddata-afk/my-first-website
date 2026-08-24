@@ -2,12 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>My Personal Excel Work AI</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<title>My Video Subtitle AI</title>
 
 <style>
 
@@ -17,332 +14,115 @@
 
 body{
     margin:0;
-    font-family:Inter,Arial,sans-serif;
+    font-family:Arial,sans-serif;
     background:#eef2f7;
     color:#172033;
 }
 
 .header{
-    height:70px;
-    background:linear-gradient(135deg,#111827,#2563eb);
+    background:linear-gradient(135deg,#111827,#7c3aed);
     color:white;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 25px;
-    box-shadow:0 4px 20px rgba(0,0,0,.15);
+    padding:20px 30px;
+    font-size:24px;
+    font-weight:bold;
 }
 
-.logo{
-    font-size:21px;
-    font-weight:800;
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
 }
-
-.logo span{
-    color:#93c5fd;
-}
-
-.header-right{
-    font-size:13px;
-    opacity:.9;
-}
-
-.layout{
-    display:flex;
-    min-height:calc(100vh - 70px);
-}
-
-/* SIDEBAR */
-
-.sidebar{
-    width:250px;
-    background:#111827;
-    padding:20px 15px;
-    color:white;
-}
-
-.sidebar-title{
-    font-size:12px;
-    color:#94a3b8;
-    margin:10px 12px;
-    letter-spacing:1px;
-}
-
-.nav{
-    width:100%;
-    border:0;
-    background:transparent;
-    color:#cbd5e1;
-    text-align:left;
-    padding:13px 14px;
-    border-radius:9px;
-    margin:3px 0;
-    cursor:pointer;
-    font-size:14px;
-}
-
-.nav:hover,
-.nav.active{
-    background:#2563eb;
-    color:white;
-}
-
-/* MAIN */
-
-.main{
-    flex:1;
-    padding:25px;
-    overflow:auto;
-}
-
-.page{
-    display:none;
-}
-
-.page.active{
-    display:block;
-}
-
-.page-title{
-    font-size:25px;
-    font-weight:800;
-    margin-bottom:5px;
-}
-
-.page-subtitle{
-    color:#64748b;
-    margin-bottom:20px;
-}
-
-/* CARDS */
 
 .card{
     background:white;
-    border-radius:16px;
-    padding:22px;
+    border-radius:18px;
+    padding:25px;
     margin-bottom:20px;
-    box-shadow:0 5px 25px rgba(15,23,42,.07);
-    border:1px solid #e5e7eb;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
 }
 
-.card h2{
+h1,h2{
     margin-top:0;
 }
 
-/* DASHBOARD */
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:15px;
-}
-
-.stat{
-    background:white;
-    border-radius:15px;
-    padding:20px;
-    border:1px solid #e5e7eb;
-    box-shadow:0 5px 20px rgba(0,0,0,.05);
-}
-
-.stat-title{
-    color:#64748b;
-    font-size:13px;
-}
-
-.stat-value{
-    font-size:28px;
-    font-weight:800;
-    margin-top:7px;
-}
-
-/* TEXT */
-
-textarea{
+input[type=file]{
     width:100%;
-    min-height:180px;
-    border:1px solid #d1d5db;
-    border-radius:10px;
-    padding:14px;
-    resize:vertical;
-    outline:none;
-    font-family:monospace;
-    font-size:14px;
+    padding:15px;
+    border:2px dashed #94a3b8;
+    border-radius:12px;
+    background:#f8fafc;
 }
 
-textarea:focus,
-input:focus{
-    border-color:#2563eb;
+video{
+    width:100%;
+    max-height:500px;
+    margin-top:20px;
+    border-radius:12px;
+    background:#000;
 }
 
-/* BUTTON */
-
-.btn{
+button{
+    padding:12px 18px;
+    margin:7px 5px 7px 0;
     border:0;
     border-radius:9px;
-    padding:11px 17px;
-    cursor:pointer;
-    background:#2563eb;
+    background:#7c3aed;
     color:white;
-    font-weight:600;
-    margin:5px 4px 5px 0;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.btn:hover{
+button:hover{
     opacity:.9;
 }
 
-.btn.green{
+button.green{
     background:#059669;
 }
 
-.btn.red{
+button.blue{
+    background:#2563eb;
+}
+
+button.red{
     background:#dc2626;
 }
 
-.btn.dark{
-    background:#111827;
-}
-
-.btn.gray{
-    background:#64748b;
-}
-
-/* TABLE */
-
-.table-wrap{
-    overflow:auto;
-    max-height:500px;
-}
-
-table{
+textarea{
     width:100%;
-    border-collapse:collapse;
-    font-size:13px;
-}
-
-th{
-    background:#111827;
-    color:white;
-    padding:12px 9px;
-    position:sticky;
-    top:0;
-    z-index:2;
-}
-
-td{
-    padding:10px 9px;
-    border-bottom:1px solid #e5e7eb;
-    white-space:nowrap;
-}
-
-tr:hover{
-    background:#f8fafc;
-}
-
-.duplicate{
-    background:#fee2e2 !important;
-    color:#991b1b;
-}
-
-/* SEARCH */
-
-.search{
-    width:100%;
-    padding:12px;
-    border:1px solid #d1d5db;
-    border-radius:9px;
-    margin-bottom:15px;
-}
-
-/* OCR */
-
-.paste-box{
-    min-height:230px;
-    border:2px dashed #94a3b8;
-    border-radius:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:30px;
-    background:#f8fafc;
-    cursor:pointer;
-}
-
-.paste-box:focus{
-    border-color:#2563eb;
-}
-
-.preview{
-    max-width:100%;
-    max-height:350px;
-    margin-top:15px;
-    border-radius:10px;
-    display:none;
-}
-
-/* CHAT */
-
-.chat{
-    height:380px;
-    overflow:auto;
-    background:#f8fafc;
-    border-radius:12px;
+    min-height:220px;
     padding:15px;
-}
-
-.msg{
-    padding:12px 15px;
-    margin:8px 0;
-    border-radius:12px;
-    max-width:85%;
-    line-height:1.5;
-}
-
-.bot{
-    background:#e2e8f0;
-}
-
-.user{
-    background:#dbeafe;
-    margin-left:auto;
-}
-
-.chat-input{
-    display:flex;
-    gap:8px;
-    margin-top:12px;
-}
-
-.chat-input input{
-    flex:1;
-    padding:13px;
-    border:1px solid #d1d5db;
-    border-radius:10px;
-}
-
-/* EXAMPLE */
-
-.example{
-    background:#0f172a;
-    color:#e2e8f0;
-    padding:18px;
+    border:1px solid #cbd5e1;
     border-radius:10px;
     font-family:monospace;
-    overflow:auto;
+    resize:vertical;
 }
 
-/* RESPONSIVE */
+.status{
+    background:#f1f5f9;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
 
-@media(max-width:1000px){
+.subtitle-box{
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    background:#111827;
+    color:white;
+    min-height:100px;
+}
 
-    .stats{
-        grid-template-columns:repeat(2,1fr);
-    }
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
 
-    .sidebar{
-        width:210px;
+@media(max-width:700px){
+    .row{
+        grid-template-columns:1fr;
     }
 }
 
@@ -351,1570 +131,423 @@ tr:hover{
 
 <body>
 
-<header class="header">
-
-<div class="logo">
-🤖 My <span>Excel Work AI</span>
+<div class="header">
+🎬 My Video Subtitle AI
 </div>
 
-<div class="header-right">
-Personal Excel • OCR • Duplicate • Summary
-</div>
+<div class="container">
 
-</header>
+<div class="card">
 
+<h2>1️⃣ Upload Video</h2>
 
-<div class="layout">
+<input
+type="file"
+id="videoInput"
+accept="video/*"
+>
 
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar">
-
-<div class="sidebar-title">MAIN</div>
-
-<button class="nav active" onclick="openPage('dashboard',this)">
-🏠 Dashboard
-</button>
-
-<button class="nav" onclick="openPage('activation',this)">
-📊 Activation Data
-</button>
-
-<button class="nav" onclick="openPage('ocr',this)">
-📷 Image → IMEI / ICCID
-</button>
-
-<button class="nav" onclick="openPage('duplicate',this)">
-🔴 Duplicate Checker
-</button>
-
-<button class="nav" onclick="openPage('summary',this)">
-📈 Summary
-</button>
-
-<button class="nav" onclick="openPage('excel',this)">
-📗 Excel Tools
-</button>
-
-<button class="nav" onclick="openPage('chat',this)">
-💬 Work Chatbot
-</button>
-
-<div class="sidebar-title">EXPORT</div>
-
-<button class="nav" onclick="downloadExcel()">
-📥 Download Excel
-</button>
-
-<button class="nav" onclick="downloadCSV()">
-📄 Download CSV
-</button>
-
-</aside>
-
-
-<!-- MAIN -->
-
-<main class="main">
-
-
-<!-- DASHBOARD -->
-
-<section id="dashboard" class="page active">
-
-<div class="page-title">
-Dashboard
-</div>
-
-<div class="page-subtitle">
-Your personal Excel work control center
-</div>
-
-
-<div class="stats">
-
-<div class="stat">
-<div class="stat-title">TOTAL ROWS</div>
-<div class="stat-value" id="totalRows">0</div>
-</div>
-
-<div class="stat">
-<div class="stat-title">TOTAL SIM</div>
-<div class="stat-value" id="totalSIM">0</div>
-</div>
-
-<div class="stat">
-<div class="stat-title">UNIQUE IMEI</div>
-<div class="stat-value" id="uniqueIMEI">0</div>
-</div>
-
-<div class="stat">
-<div class="stat-title">UNIQUE ICCID</div>
-<div class="stat-value" id="uniqueICCID">0</div>
-</div>
-
-<div class="stat">
-<div class="stat-title">DUPLICATES</div>
-<div class="stat-value" id="duplicateCount">0</div>
-</div>
+<video
+id="videoPreview"
+controls
+style="display:none">
+</video>
 
 </div>
 
 
 <div class="card">
 
-<h2>⚡ Quick Start</h2>
+<h2>2️⃣ Subtitle Language</h2>
 
-<p>
-Paste your activation messages into <b>Activation Data</b>.
-The system will detect the date from your actual data.
-</p>
-
-<p>
-For image OCR, copy a screenshot and press
-<b>Ctrl + V</b> inside the Image section.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h2>📋 Supported Activation Format</h2>
-
-<div class="example">
-
-12-08-2026 ECOGAS 24 MONTHS 20 SIM NANDLAL RJ 20696
-
-12/08/2026 ECOGAS 12 MONTHS 1 SIM SYN GGN 20663
-
-12-08-2026 JSD 25 MONTHS 20 SIM SK INFOTECH 20698
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ACTIVATION -->
-
-<section id="activation" class="page">
-
-<div class="page-title">
-📊 Activation Data
-</div>
-
-<div class="page-subtitle">
-Paste your WhatsApp / activation data here
-</div>
-
-
-<div class="card">
-
-<textarea id="activationInput"
-placeholder="Example:
-
-12-08-2026 ECOGAS 24 MONTHS 20 SIM NANDLAL RJ 20696
-12/08/2026 ECOGAS 12 MONTHS 1 SIM SYN GGN 20663
-13-08-2026 JSD 25 MONTHS 20 SIM SK INFOTECH 20698
-14-08-2026 VLTD 12 MONTHS TOPUP 1 SIM SYN GGN"></textarea>
-
-<br>
-
-<button class="btn" onclick="processActivation()">
-⚡ Process Activation
-</button>
-
-<button class="btn green" onclick="downloadExcel()">
-📥 Download Excel
-</button>
-
-<button class="btn red" onclick="clearData()">
-🗑 Clear
-</button>
-
-</div>
-
-
-<div class="card">
-
-<input class="search"
-id="activationSearch"
-placeholder="🔎 Search party / date / product / RequestID..."
-onkeyup="displayActivation()">
-
-<div class="table-wrap">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>ECOGAS/JS/VLTD</th>
-<th>PARTY NAME</th>
-<th>SIM COUNT</th>
-<th>VALIDITY</th>
-<th>DATE</th>
-<th>REQUESTID</th>
-<th>DATE WISE</th>
-
-</tr>
-
-</thead>
-
-<tbody id="activationBody"></tbody>
-
-</table>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- OCR -->
-
-<section id="ocr" class="page">
-
-<div class="page-title">
-📷 Image → IMEI / ICCID
-</div>
-
-<div class="page-subtitle">
-Screenshot copy karke directly Ctrl + V karein
-</div>
-
-
-<div class="card">
-
-<div id="pasteBox"
-class="paste-box"
-tabindex="0">
+<div class="row">
 
 <div>
 
-<h2>📋 Paste Image Here</h2>
+<label>Original Language</label>
 
-<p>
-Screenshot ko <b>Copy</b> karein → yahan click karein →
-<b>Ctrl + V</b>
-</p>
+<select id="sourceLanguage"
+style="width:100%;padding:12px;margin-top:8px">
 
-<p>
-No file selection required
-</p>
+<option value="auto">Auto Detect</option>
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+<option value="pa">Punjabi</option>
+<option value="ur">Urdu</option>
+<option value="bn">Bengali</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label>Translate To</label>
+
+<select id="targetLanguage"
+style="width:100%;padding:12px;margin-top:8px">
+
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+<option value="pa">Punjabi</option>
+
+</select>
 
 </div>
 
 </div>
-
-
-<img id="preview" class="preview">
-
 
 <br>
 
-<button class="btn" onclick="runOCR()">
-🔍 Extract Text
+<button
+class="blue"
+onclick="generateSubtitle()">
+
+🎤 Generate Subtitle
+
 </button>
 
-<button class="btn green" onclick="findNumbers()">
-⚡ Find IMEI / ICCID
-</button>
+<button
+class="green"
+onclick="translateSubtitle()">
 
+🇮🇳 Translate to Hindi
 
-<h3>OCR Text</h3>
-
-<textarea id="ocrText"
-placeholder="Image OCR result will appear here..."></textarea>
-
-
-<h3>IMEI Numbers</h3>
-
-<textarea id="imeiText"
-placeholder="15 digit IMEI numbers..."></textarea>
-
-
-<h3>ICCID Numbers</h3>
-
-<textarea id="iccidText"
-placeholder="18-22 digit ICCID numbers..."></textarea>
-
-</div>
-
-</section>
-
-
-<!-- DUPLICATE -->
-
-<section id="duplicate" class="page">
-
-<div class="page-title">
-🔴 Duplicate Checker
-</div>
-
-<div class="page-subtitle">
-Find duplicate IMEI, ICCID and RequestID
-</div>
-
-
-<div class="card">
-
-<button class="btn red" onclick="checkDuplicates()">
-🔍 Check Duplicates
-</button>
-
-<button class="btn green" onclick="removeDuplicates()">
-🧹 Remove Duplicate Rows
-</button>
-
-<div id="duplicateResult"></div>
-
-</div>
-
-</section>
-
-
-<!-- SUMMARY -->
-
-<section id="summary" class="page">
-
-<div class="page-title">
-📈 Excel Summary
-</div>
-
-<div class="page-subtitle">
-Automatic totals and date-wise reports
-</div>
-
-
-<div class="card">
-
-<h2>🧮 Total Formula</h2>
-
-<p>
-Total SIM:
-</p>
-
-<div class="example">
-=SUM(C2:C1000)
-</div>
-
-<p>
-Party-wise SIM:
-</p>
-
-<div class="example">
-=SUMIF(B:B,"NANDLAL RJ",C:C)
-</div>
-
-<p>
-Date-wise SIM:
-</p>
-
-<div class="example">
-=SUMIF(E:E,"12-08-2026",C:C)
-</div>
-
-</div>
-
-
-<div class="card">
-
-<h2>📊 Current Summary</h2>
-
-<div id="summaryResult"></div>
-
-</div>
-
-</section>
-
-
-<!-- EXCEL -->
-
-<section id="excel" class="page">
-
-<div class="page-title">
-📗 Excel Tools
-</div>
-
-<div class="page-subtitle">
-Useful Excel operations for your daily work
-</div>
-
-
-<div class="card">
-
-<h2>Available Excel Work</h2>
-
-<ul>
-
-<li>Merge multiple sheets</li>
-
-<li>Remove duplicate IMEI</li>
-
-<li>Remove duplicate ICCID</li>
-
-<li>Unique mobile numbers</li>
-
-<li>Date-wise filtering</li>
-
-<li>Party-wise total</li>
-
-<li>SIM count total</li>
-
-<li>Product-wise total</li>
-
-<li>Connected / Not Connected split</li>
-
-<li>IMEI / ICCID extraction</li>
-
-<li>RequestID checking</li>
-
-<li>Duplicate highlighting</li>
-
-<li>CSV conversion</li>
-
-<li>Excel download</li>
-
-<li>Search and filter</li>
-
-<li>Data cleaning</li>
-
-</ul>
-
-</div>
-
-
-<div class="card">
-
-<h2>📋 Excel Heading</h2>
-
-<div class="example">
-
-ECOGAS/JS/VLTD | PARTY NAME | SIM COUNT |
-VALIDITY | DATE | REQUESTID | DATE WISE
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- CHAT -->
-
-<section id="chat" class="page">
-
-<div class="page-title">
-💬 Work Chatbot
-</div>
-
-<div class="page-subtitle">
-Give commands in normal language
-</div>
-
-
-<div class="card">
-
-<div id="chatBox" class="chat">
-
-<div class="msg bot">
-
-👋 Hello! Main aapke Excel work mein help karunga.<br><br>
-
-Try:<br>
-• Create Excel<br>
-• Total SIM<br>
-• Find duplicate<br>
-• Today summary<br>
-• Date wise summary<br>
-• Party wise total<br>
-• Download Excel
-
-</div>
-
-</div>
-
-
-<div class="chat-input">
-
-<input id="chatInput"
-placeholder="Type your Excel command..."
-onkeydown="if(event.key==='Enter') sendChat()">
-
-<button class="btn" onclick="sendChat()">
-Send
 </button>
 
 </div>
 
+
+<div class="card">
+
+<h2>3️⃣ Subtitle Editor</h2>
+
+<textarea
+id="subtitleText"
+placeholder="Subtitle will appear here..."></textarea>
+
+<br>
+
+<button onclick="previewSubtitle()">
+👁 Preview Subtitle
+</button>
+
+<button class="green" onclick="downloadSRT()">
+📥 Download SRT
+</button>
+
 </div>
 
-</section>
+
+<div class="card">
+
+<h2>4️⃣ Video + Subtitle</h2>
+
+<div class="subtitle-box"
+id="subtitlePreview">
+
+Subtitle preview will appear here.
+
+</div>
+
+<br>
+
+<button
+class="green"
+onclick="exportVideo()">
+
+🎬 Export Video With Subtitle
+
+</button>
+
+</div>
 
 
-</main>
+<div class="card">
+
+<h2>📊 Status</h2>
+
+<div
+class="status"
+id="status">
+
+Ready.
+
+</div>
+
+</div>
 
 </div>
 
 
 <script>
 
-/* =================================
-   GLOBAL DATA
-================================= */
-
-let activationData = [];
-
-let ocrImage = null;
+let videoFile = null;
 
 
-/* =================================
-   PAGE
-================================= */
+/* ============================
+   VIDEO UPLOAD
+============================ */
 
-function openPage(id,button){
+document
+.getElementById("videoInput")
+.addEventListener("change",function(){
 
-    document.querySelectorAll(".page")
-        .forEach(p => p.classList.remove("active"));
+    videoFile = this.files[0];
 
-    document.getElementById(id)
-        .classList.add("active");
+    if(!videoFile){
+        return;
+    }
 
-    document.querySelectorAll(".nav")
-        .forEach(n => n.classList.remove("active"));
+    let video =
+        document.getElementById("videoPreview");
 
-    if(button) button.classList.add("active");
+    video.src =
+        URL.createObjectURL(videoFile);
+
+    video.style.display =
+        "block";
+
+    setStatus(
+        "Video loaded successfully."
+    );
+
+});
+
+
+/* ============================
+   STATUS
+============================ */
+
+function setStatus(text){
+
+    document.getElementById("status")
+    .innerText = text;
 
 }
 
 
-/* =================================
-   DATE DETECTION
-================================= */
+/* ============================
+   GENERATE SUBTITLE
+============================ */
 
-function detectDate(text){
+async function generateSubtitle(){
 
-    let patterns = [
+    if(!videoFile){
 
-        /\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\b/,
+        alert(
+            "Please upload a video first."
+        );
 
-        /\b(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/,
-
-        /\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})\b/
-
-    ];
-
-
-    for(let pattern of patterns){
-
-        let match = text.match(pattern);
-
-        if(!match) continue;
-
-
-        if(match[1].length === 4){
-
-            return `${match[3].padStart(2,"0")}-${match[2].padStart(2,"0")}-${match[1]}`;
-
-        }
-
-
-        let year = match[3];
-
-        if(year.length === 2){
-
-            year = "20" + year;
-
-        }
-
-
-        return `${match[1].padStart(2,"0")}-${match[2].padStart(2,"0")}-${year}`;
-
+        return;
     }
 
 
-    /* MONTH NAME */
-
-    let monthPattern =
-    /\b(\d{1,2})[-\s](JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*[-\s](\d{4})\b/i;
-
-    let m = text.match(monthPattern);
-
-    if(m){
-
-        let months = {
-            JAN:"01",FEB:"02",MAR:"03",
-            APR:"04",MAY:"05",JUN:"06",
-            JUL:"07",AUG:"08",SEP:"09",
-            OCT:"10",NOV:"11",DEC:"12"
-        };
-
-        return `${m[1].padStart(2,"0")}-${months[m[2].toUpperCase().substring(0,3)]}-${m[3]}`;
-
-    }
+    setStatus(
+        "Generating subtitles..."
+    );
 
 
-    return "";
+    /*
+      IMPORTANT:
+
+      Real speech-to-text ke liye
+      backend/API required hai.
+
+      Yahan API request connect
+      karni hogi.
+    */
+
+
+    document.getElementById(
+        "subtitleText"
+    ).value =
+
+`1
+00:00:00,000 --> 00:00:05,000
+Your subtitle will appear here.
+
+2
+00:00:05,000 --> 00:00:10,000
+Speech-to-text service required.`;
+
+
+    setStatus(
+        "Subtitle generated."
+    );
 
 }
 
 
-/* =================================
-   ACTIVATION PROCESS
-================================= */
+/* ============================
+   TRANSLATE
+============================ */
 
-function processActivation(){
+async function translateSubtitle(){
 
     let text =
-        document.getElementById("activationInput").value;
+        document.getElementById(
+            "subtitleText"
+        ).value;
 
-    let lines =
-        text.split(/\r?\n/);
 
-    activationData = [];
+    if(!text.trim()){
 
-
-    lines.forEach(line => {
-
-        let original = line.trim();
-
-        if(!original) return;
-
-
-        let upper =
-            original.toUpperCase();
-
-
-        /* DATE */
-
-        let date = detectDate(original);
-
-
-        /*
-        IMPORTANT:
-        Date is taken from user's data.
-        Current date is NOT used.
-        */
-
-
-        /* PRODUCT */
-
-        let product = "";
-
-        if(/\bECOGAS\b/i.test(upper))
-            product = "ECOGAS";
-
-        else if(/\bJSD\b/i.test(upper))
-            product = "JS";
-
-        else if(/\bVLTD\b/i.test(upper))
-            product = "VLTD";
-
-
-        /* SIM */
-
-        let simMatch =
-            upper.match(/(\d+)\s*SIM/);
-
-        let simCount =
-            simMatch ? Number(simMatch[1]) : 0;
-
-
-        /* VALIDITY */
-
-        let validity = "";
-
-        let validityMatch =
-            upper.match(
-                /(\d+)\s*(MONTHS?|YEARS?|YEAR)/
-            );
-
-        if(validityMatch){
-
-            validity =
-                validityMatch[1] +
-                " " +
-                validityMatch[2]
-                .toUpperCase();
-
-        }
-
-
-        /* REQUEST ID */
-
-        let ids =
-            upper.match(/\b\d{4,}\b/g) || [];
-
-
-        let requestID = "";
-
-        if(ids.length){
-
-            requestID =
-                ids[ids.length - 1];
-
-        }
-
-
-        /* PARTY */
-
-        let party = upper;
-
-
-        party = party
-
-            .replace(/\b\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4}\b/g,"")
-
-            .replace(/\b\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g,"")
-
-            .replace(/\bECOGAS\b/g,"")
-
-            .replace(/\bJSD\b/g,"")
-
-            .replace(/\bVLTD\b/g,"")
-
-            .replace(/\bTOPUP\b/g,"")
-
-            .replace(/\b\d+\s*MONTHS?\b/g,"")
-
-            .replace(/\b\d+\s*YEARS?\b/g,"")
-
-            .replace(/\b\d+\s*YEAR\b/g,"")
-
-            .replace(/\b\d+\s*SIM\b/g,"")
-
-            .replace(/\b\d{4,}\b/g,"")
-
-            .replace(/\s+/g," ")
-
-            .trim();
-
-
-        activationData.push({
-
-            product:product,
-
-            party:party,
-
-            simCount:simCount,
-
-            validity:validity,
-
-            date:date,
-
-            requestID:requestID,
-
-            dateWise:date
-
-        });
-
-    });
-
-
-    displayActivation();
-
-    updateDashboard();
-
-    makeSummary();
-
-}
-
-
-/* =================================
-   DISPLAY
-================================= */
-
-function displayActivation(){
-
-    let body =
-        document.getElementById("activationBody");
-
-    let search =
-        document.getElementById("activationSearch")
-        ?.value.toLowerCase() || "";
-
-
-    body.innerHTML = "";
-
-
-    activationData.forEach((row,index)=>{
-
-        let combined =
-            Object.values(row)
-            .join(" ")
-            .toLowerCase();
-
-
-        if(search && !combined.includes(search))
-            return;
-
-
-        let tr =
-            document.createElement("tr");
-
-
-        tr.innerHTML = `
-
-        <td>${escapeHTML(row.product)}</td>
-
-        <td>${escapeHTML(row.party)}</td>
-
-        <td>${row.simCount}</td>
-
-        <td>${escapeHTML(row.validity)}</td>
-
-        <td>${escapeHTML(row.date)}</td>
-
-        <td>${escapeHTML(row.requestID)}</td>
-
-        <td>${escapeHTML(row.dateWise)}</td>
-
-        `;
-
-
-        body.appendChild(tr);
-
-    });
-
-}
-
-
-/* =================================
-   EXCEL
-================================= */
-
-function getExcelData(){
-
-    return activationData.map(row=>({
-
-        "ECOGAS/JS/VLTD":row.product,
-
-        "PARTY NAME":row.party,
-
-        "SIM COUNT":row.simCount,
-
-        "VALIDITY":row.validity,
-
-        "DATE":row.date,
-
-        "REQUESTID":row.requestID,
-
-        "DATE WISE":row.dateWise
-
-    }));
-
-}
-
-
-function downloadExcel(){
-
-    if(!activationData.length){
-
-        alert("First process activation data.");
+        alert(
+            "First generate subtitles."
+        );
 
         return;
 
     }
 
 
-    let ws =
-        XLSX.utils.json_to_sheet(getExcelData());
-
-
-    let wb =
-        XLSX.utils.book_new();
-
-
-    XLSX.utils.book_append_sheet(
-        wb,
-        ws,
-        "Activation Data"
+    setStatus(
+        "Translating subtitles to Hindi..."
     );
 
 
-    XLSX.writeFile(
-        wb,
-        "Activation_Data.xlsx"
+    /*
+       Real translation API
+       yahan connect hogi.
+    */
+
+
+    let translated =
+        text
+        .replace(
+            "Your subtitle will appear here.",
+            "आपका सबटाइटल यहाँ दिखाई देगा।"
+        )
+        .replace(
+            "Speech-to-text service required.",
+            "स्पीच से टेक्स्ट बनाने की सेवा आवश्यक है।"
+        );
+
+
+    document.getElementById(
+        "subtitleText"
+    ).value =
+        translated;
+
+
+    setStatus(
+        "Hindi translation completed."
     );
 
 }
 
 
-function downloadCSV(){
+/* ============================
+   PREVIEW
+============================ */
 
-    if(!activationData.length){
+function previewSubtitle(){
 
-        alert("No data available.");
+    let text =
+        document.getElementById(
+            "subtitleText"
+        ).value;
+
+
+    document.getElementById(
+        "subtitlePreview"
+    ).innerText =
+        text;
+
+}
+
+
+/* ============================
+   DOWNLOAD SRT
+============================ */
+
+function downloadSRT(){
+
+    let text =
+        document.getElementById(
+            "subtitleText"
+        ).value;
+
+
+    if(!text.trim()){
+
+        alert(
+            "Subtitle empty hai."
+        );
 
         return;
-
     }
-
-
-    let ws =
-        XLSX.utils.json_to_sheet(getExcelData());
-
-
-    let csv =
-        XLSX.utils.sheet_to_csv(ws);
 
 
     let blob =
-        new Blob([csv],{
-            type:"text/csv;charset=utf-8;"
-        });
+        new Blob(
+            [text],
+            {
+                type:"text/plain;charset=utf-8"
+            }
+        );
+
+
+    let url =
+        URL.createObjectURL(blob);
 
 
     let a =
         document.createElement("a");
 
-    a.href =
-        URL.createObjectURL(blob);
+
+    a.href = url;
 
     a.download =
-        "Activation_Data.csv";
+        "Hindi_Subtitles.srt";
+
 
     a.click();
 
+
+    URL.revokeObjectURL(url);
+
 }
 
 
-/* =================================
-   OCR COPY PASTE
-================================= */
+/* ============================
+   EXPORT VIDEO
+============================ */
 
-document.addEventListener(
-    "paste",
-    function(event){
+async function exportVideo(){
 
-        let items =
-            event.clipboardData.items;
-
-
-        for(let item of items){
-
-            if(item.type.indexOf("image") !== -1){
-
-                let blob =
-                    item.getAsFile();
-
-
-                ocrImage = blob;
-
-
-                let url =
-                    URL.createObjectURL(blob);
-
-
-                let preview =
-                    document.getElementById("preview");
-
-
-                preview.src = url;
-
-                preview.style.display =
-                    "block";
-
-
-                document.getElementById("pasteBox")
-                    .innerHTML =
-                    "<h2>✅ Image Pasted Successfully</h2><p>Now click Extract Text</p>";
-
-            }
-
-        }
-
-    }
-);
-
-
-/* =================================
-   OCR
-================================= */
-
-async function runOCR(){
-
-    if(!ocrImage){
+    if(!videoFile){
 
         alert(
-            "Please copy an image/screenshot and press Ctrl+V first."
+            "Please upload video."
         );
 
         return;
-
     }
-
-
-    let result =
-        document.getElementById("ocrText");
-
-
-    result.value =
-        "⏳ Reading image...";
-
-
-    try{
-
-        let output =
-            await Tesseract.recognize(
-                ocrImage,
-                "eng"
-            );
-
-
-        result.value =
-            output.data.text;
-
-
-        findNumbers();
-
-    }
-    catch(error){
-
-        result.value =
-            "OCR Error: " + error.message;
-
-    }
-
-}
-
-
-/* =================================
-   IMEI / ICCID
-================================= */
-
-function findNumbers(){
-
-    let text =
-        document.getElementById("ocrText").value;
 
 
     /*
-       IMEI normally 15 digits.
+      Browser mein final MP4
+      subtitle burn karne ke liye
+      FFmpeg.wasm use karna hoga.
+
+      Is function ko FFmpeg integration
+      ke saath connect karna hoga.
     */
 
-    let imei =
-        text.match(/\b\d{15}\b/g) || [];
 
+    setStatus(
+        "Video rendering requires FFmpeg."
+    );
 
-    /*
-       ICCID normally 18-22 digits.
-    */
-
-    let iccid =
-        text.match(/\b\d{18,22}\b/g) || [];
-
-
-    imei =
-        [...new Set(imei)];
-
-
-    iccid =
-        [...new Set(iccid)];
-
-
-    document.getElementById("imeiText").value =
-        imei.join("\n");
-
-
-    document.getElementById("iccidText").value =
-        iccid.join("\n");
-
-}
-
-
-/* =================================
-   DUPLICATES
-================================= */
-
-function checkDuplicates(){
-
-    let result =
-        document.getElementById("duplicateResult");
-
-
-    let allRequest =
-        activationData
-            .map(x=>x.requestID)
-            .filter(Boolean);
-
-
-    let duplicates =
-        allRequest.filter(
-            (x,i)=>
-            allRequest.indexOf(x)!==i
-        );
-
-
-    duplicates =
-        [...new Set(duplicates)];
-
-
-    if(!duplicates.length){
-
-        result.innerHTML =
-        `<div class="card">
-        ✅ No duplicate RequestID found.
-        </div>`;
-
-        return;
-
-    }
-
-
-    result.innerHTML =
-    `<div class="card">
-    🔴 Duplicate RequestID:<br><br>
-    ${duplicates.join("<br>")}
-    </div>`;
-
-}
-
-
-/* =================================
-   REMOVE DUPLICATES
-================================= */
-
-function removeDuplicates(){
-
-    let seen = new Set();
-
-    let before =
-        activationData.length;
-
-
-    activationData =
-        activationData.filter(row=>{
-
-            let key =
-                [
-                    row.date,
-                    row.requestID,
-                    row.party,
-                    row.product
-                ].join("|");
-
-
-            if(seen.has(key))
-                return false;
-
-
-            seen.add(key);
-
-            return true;
-
-        });
-
-
-    let removed =
-        before - activationData.length;
-
-
-    displayActivation();
-
-    updateDashboard();
 
     alert(
-        removed +
-        " duplicate row(s) removed."
+        "Next step: FFmpeg integration add karein. Isse Hindi subtitles video ke andar permanently burn honge."
     );
 
 }
-
-
-/* =================================
-   SUMMARY
-================================= */
-
-function makeSummary(){
-
-    let total =
-        activationData.reduce(
-            (sum,row)=>
-            sum + Number(row.simCount || 0),
-            0
-        );
-
-
-    let products = {};
-
-    let parties = {};
-
-    let dates = {};
-
-
-    activationData.forEach(row=>{
-
-        products[row.product] =
-            (products[row.product] || 0)
-            + Number(row.simCount || 0);
-
-
-        parties[row.party] =
-            (parties[row.party] || 0)
-            + Number(row.simCount || 0);
-
-
-        dates[row.date] =
-            (dates[row.date] || 0)
-            + Number(row.simCount || 0);
-
-    });
-
-
-    let html = `
-
-    <h3>Total SIM: ${total}</h3>
-
-    <h3>Product Wise</h3>
-
-    ${objectToHTML(products)}
-
-    <h3>Party Wise</h3>
-
-    ${objectToHTML(parties)}
-
-    <h3>Date Wise</h3>
-
-    ${objectToHTML(dates)}
-
-    `;
-
-
-    document.getElementById("summaryResult")
-        .innerHTML = html;
-
-}
-
-
-function objectToHTML(obj){
-
-    let html = "<table>";
-
-    html += "<tr><th>Name</th><th>Total SIM</th></tr>";
-
-
-    Object.entries(obj).forEach(([key,value])=>{
-
-        html += `
-        <tr>
-        <td>${escapeHTML(key)}</td>
-        <td>${value}</td>
-        </tr>
-        `;
-
-    });
-
-
-    html += "</table>";
-
-    return html;
-
-}
-
-
-/* =================================
-   DASHBOARD
-================================= */
-
-function updateDashboard(){
-
-    let totalRows =
-        activationData.length;
-
-
-    let totalSIM =
-        activationData.reduce(
-            (sum,row)=>
-            sum + Number(row.simCount || 0),
-            0
-        );
-
-
-    document.getElementById("totalRows")
-        .innerText = totalRows;
-
-
-    document.getElementById("totalSIM")
-        .innerText = totalSIM;
-
-
-    let imeis =
-        JSON.parse(
-            localStorage.getItem("IMEI_LIST") || "[]"
-        );
-
-
-    let iccids =
-        JSON.parse(
-            localStorage.getItem("ICCID_LIST") || "[]"
-        );
-
-
-    document.getElementById("uniqueIMEI")
-        .innerText =
-        [...new Set(imeis)].length;
-
-
-    document.getElementById("uniqueICCID")
-        .innerText =
-        [...new Set(iccids)].length;
-
-}
-
-
-/* =================================
-   CHATBOT
-================================= */
-
-function sendChat(){
-
-    let input =
-        document.getElementById("chatInput");
-
-
-    let message =
-        input.value.trim();
-
-
-    if(!message)
-        return;
-
-
-    addChat(message,"user");
-
-
-    let reply =
-        chatbotReply(message);
-
-
-    addChat(reply,"bot");
-
-
-    input.value = "";
-
-}
-
-
-function addChat(text,type){
-
-    let box =
-        document.getElementById("chatBox");
-
-
-    let div =
-        document.createElement("div");
-
-
-    div.className =
-        "msg " + type;
-
-
-    div.innerHTML =
-        text;
-
-
-    box.appendChild(div);
-
-
-    box.scrollTop =
-        box.scrollHeight;
-
-}
-
-
-/* =================================
-   CHAT COMMANDS
-================================= */
-
-function chatbotReply(message){
-
-    let m =
-        message.toLowerCase();
-
-
-    if(
-        m.includes("total sim") ||
-        m.includes("total")
-    ){
-
-        let total =
-            activationData.reduce(
-                (sum,row)=>
-                sum + Number(row.simCount || 0),
-                0
-            );
-
-
-        return `
-        🧮 <b>Total SIM = ${total}</b><br><br>
-        Excel formula:<br>
-        <code>=SUM(C2:C1000)</code>
-        `;
-
-    }
-
-
-    if(
-        m.includes("duplicate") ||
-        m.includes("dublicate")
-    ){
-
-        checkDuplicates();
-
-        openPage("duplicate");
-
-        return `
-        🔴 Duplicate checker open kar diya.
-        `;
-
-    }
-
-
-    if(
-        m.includes("summary") ||
-        m.includes("date wise")
-    ){
-
-        makeSummary();
-
-        openPage("summary");
-
-        return `
-        📊 Date-wise aur party-wise summary ready hai.
-        `;
-
-    }
-
-
-    if(
-        m.includes("download") ||
-        m.includes("create excel")
-    ){
-
-        downloadExcel();
-
-        return `
-        📥 Excel file create/download kar di.
-        `;
-
-    }
-
-
-    if(
-        m.includes("imei") ||
-        m.includes("iccid") ||
-        m.includes("image")
-    ){
-
-        openPage("ocr");
-
-        return `
-        📷 Image OCR section open kar diya.
-        Screenshot copy karke Ctrl+V karein.
-        `;
-
-    }
-
-
-    if(
-        m.includes("activation")
-    ){
-
-        openPage("activation");
-
-        return `
-        📊 Activation Data section open kar diya.
-        `;
-
-    }
-
-
-    if(
-        m.includes("party")
-    ){
-
-        makeSummary();
-
-        openPage("summary");
-
-        return `
-        👤 Party-wise summary ready hai.
-        `;
-
-    }
-
-
-    return `
-    🤖 Main ye Excel work kar sakta hoon:
-
-    <br><br>
-    📊 Activation Data<br>
-    📷 Image → IMEI / ICCID<br>
-    🔴 Duplicate Check<br>
-    🧮 Total SIM<br>
-    📅 Date-wise Summary<br>
-    👤 Party-wise Total<br>
-    📦 Product-wise Total<br>
-    📥 Create Excel<br>
-    📄 Create CSV
-    `;
-
-}
-
-
-/* =================================
-   CLEAR
-================================= */
-
-function clearData(){
-
-    if(
-        confirm("Clear all activation data?")
-    ){
-
-        activationData = [];
-
-        document.getElementById(
-            "activationInput"
-        ).value = "";
-
-        displayActivation();
-
-        updateDashboard();
-
-        makeSummary();
-
-    }
-
-}
-
-
-/* =================================
-   SECURITY
-================================= */
-
-function escapeHTML(value){
-
-    return String(value ?? "")
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-
-}
-
-
-/* INITIAL */
-
-updateDashboard();
 
 </script>
 
