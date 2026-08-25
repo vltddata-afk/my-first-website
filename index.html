@@ -2,550 +2,1978 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>My Video Subtitle AI</title>
+<title>Auto Excel Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <style>
 
 *{
     box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#eef2f7;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f6fb;
     color:#172033;
 }
 
+/* HEADER */
+
 .header{
-    background:linear-gradient(135deg,#111827,#7c3aed);
+    background:linear-gradient(135deg,#111827,#2563eb);
     color:white;
-    padding:20px 30px;
-    font-size:24px;
-    font-weight:bold;
+    padding:24px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-.container{
-    max-width:1100px;
-    margin:30px auto;
-    padding:0 20px;
+.header h1{
+    font-size:28px;
 }
 
-.card{
-    background:white;
-    border-radius:18px;
-    padding:25px;
-    margin-bottom:20px;
-    box-shadow:0 8px 30px rgba(0,0,0,.08);
+.header p{
+    margin-top:7px;
+    opacity:.8;
 }
 
-h1,h2{
-    margin-top:0;
-}
-
-input[type=file]{
-    width:100%;
-    padding:15px;
-    border:2px dashed #94a3b8;
-    border-radius:12px;
-    background:#f8fafc;
-}
-
-video{
-    width:100%;
-    max-height:500px;
-    margin-top:20px;
-    border-radius:12px;
-    background:#000;
+.header-buttons{
+    display:flex;
+    gap:10px;
 }
 
 button{
-    padding:12px 18px;
-    margin:7px 5px 7px 0;
     border:0;
     border-radius:9px;
-    background:#7c3aed;
-    color:white;
+    padding:11px 16px;
     cursor:pointer;
     font-weight:bold;
 }
 
-button:hover{
-    opacity:.9;
+.upload-btn{
+    background:white;
+    color:#1d4ed8;
 }
 
-button.green{
-    background:#059669;
-}
-
-button.blue{
-    background:#2563eb;
-}
-
-button.red{
-    background:#dc2626;
-}
-
-textarea{
-    width:100%;
-    min-height:220px;
-    padding:15px;
-    border:1px solid #cbd5e1;
-    border-radius:10px;
-    font-family:monospace;
-    resize:vertical;
-}
-
-.status{
-    background:#f1f5f9;
-    padding:15px;
-    border-radius:10px;
-    margin-top:15px;
-}
-
-.subtitle-box{
-    margin-top:20px;
-    padding:20px;
-    border-radius:10px;
-    background:#111827;
+.download-btn{
+    background:#16a34a;
     color:white;
-    min-height:100px;
 }
 
-.row{
+/* CONTAINER */
+
+.container{
+    max-width:1600px;
+    margin:auto;
+    padding:25px;
+}
+
+/* UPLOAD */
+
+.upload-area{
+    background:white;
+    border:2px dashed #93c5fd;
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    margin-bottom:25px;
+    transition:.2s;
+}
+
+.upload-area.drag{
+    background:#eff6ff;
+    border-color:#2563eb;
+}
+
+.upload-icon{
+    font-size:45px;
+}
+
+.upload-area h2{
+    margin:10px 0;
+}
+
+.upload-area p{
+    color:#64748b;
+    margin-bottom:15px;
+}
+
+.file-input{
+    display:none;
+}
+
+/* CONTROLS */
+
+.controls{
+    background:white;
+    padding:18px;
+    border-radius:15px;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr auto;
+    gap:12px;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d7dee9;
+    border-radius:8px;
+    outline:none;
+    background:white;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563eb;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.card-label{
+    color:#64748b;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.card-value{
+    font-size:29px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.card-small{
+    color:#94a3b8;
+    margin-top:5px;
+    font-size:12px;
+}
+
+/* ANALYSIS */
+
+.analysis{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.panel h3{
+    margin-bottom:15px;
+}
+
+.chart-box{
+    height:350px;
+}
+
+/* COLUMN CARDS */
+
+.section-title{
+    margin:25px 0 15px;
+    font-size:21px;
+}
+
+.column-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.column-card{
+    background:white;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.column-card h3{
+    font-size:16px;
+    margin-bottom:12px;
+    word-break:break-word;
+}
+
+.stats{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:15px;
+    gap:8px;
 }
 
-@media(max-width:700px){
-    .row{
+.stat{
+    background:#f8fafc;
+    padding:10px;
+    border-radius:8px;
+}
+
+.stat-label{
+    font-size:11px;
+    color:#64748b;
+}
+
+.stat-value{
+    font-weight:bold;
+    margin-top:4px;
+}
+
+/* TABLE */
+
+.table-panel{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+}
+
+.table-wrapper{
+    overflow:auto;
+    max-height:600px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:800px;
+}
+
+th{
+    background:#111827;
+    color:white;
+    padding:13px;
+    text-align:left;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+td{
+    padding:11px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+/* EMPTY */
+
+.empty{
+    padding:70px 20px;
+    text-align:center;
+    color:#64748b;
+}
+
+.empty-icon{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+/* BADGE */
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    background:#dbeafe;
+    color:#1d4ed8;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .cards{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .column-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:850px){
+
+    .analysis{
         grid-template-columns:1fr;
     }
+
+    .controls{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .container{
+        padding:12px;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .column-grid{
+        grid-template-columns:1fr;
+    }
+
+    .controls{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:22px;
+    }
+
 }
 
 </style>
 </head>
 
+
 <body>
 
-<div class="header">
-🎬 My Video Subtitle AI
-</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div>
+        <h1>📊 Auto Excel Dashboard</h1>
+        <p>Upload ANY Excel file — Dashboard automatically generated</p>
+    </div>
+
+    <div class="header-buttons">
+
+        <button class="upload-btn"
+        onclick="document.getElementById('fileInput').click()">
+            📂 Upload Excel
+        </button>
+
+        <button class="download-btn"
+        onclick="downloadExcel()">
+            ⬇ Download
+        </button>
+
+    </div>
+
+</header>
+
 
 <div class="container">
 
-<div class="card">
 
-<h2>1️⃣ Upload Video</h2>
+<!-- UPLOAD -->
 
-<input
-type="file"
-id="videoInput"
-accept="video/*"
->
+<div class="upload-area" id="uploadArea">
 
-<video
-id="videoPreview"
-controls
-style="display:none">
-</video>
+    <div class="upload-icon">📊</div>
 
-</div>
+    <h2>Upload Your Excel File</h2>
 
+    <p>
+        XLSX, XLS or CSV — any structure is supported
+    </p>
 
-<div class="card">
+    <button class="upload-btn"
+    onclick="document.getElementById('fileInput').click()">
+        Choose Excel File
+    </button>
 
-<h2>2️⃣ Subtitle Language</h2>
-
-<div class="row">
-
-<div>
-
-<label>Original Language</label>
-
-<select id="sourceLanguage"
-style="width:100%;padding:12px;margin-top:8px">
-
-<option value="auto">Auto Detect</option>
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-<option value="pa">Punjabi</option>
-<option value="ur">Urdu</option>
-<option value="bn">Bengali</option>
-
-</select>
+    <input
+        type="file"
+        id="fileInput"
+        class="file-input"
+        accept=".xlsx,.xls,.csv">
 
 </div>
 
 
-<div>
+<!-- CONTROLS -->
 
-<label>Translate To</label>
+<div class="controls">
 
-<select id="targetLanguage"
-style="width:100%;padding:12px;margin-top:8px">
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="🔎 Search anything...">
 
-<option value="hi">Hindi</option>
-<option value="en">English</option>
-<option value="pa">Punjabi</option>
+    <select id="columnSelect">
+        <option value="">All Columns</option>
+    </select>
 
-</select>
+    <select id="chartColumn">
+        <option value="">Auto Chart</option>
+    </select>
 
-</div>
-
-</div>
-
-<br>
-
-<button
-class="blue"
-onclick="generateSubtitle()">
-
-🎤 Generate Subtitle
-
-</button>
-
-<button
-class="green"
-onclick="translateSubtitle()">
-
-🇮🇳 Translate to Hindi
-
-</button>
+    <button onclick="resetDashboard()">
+        Reset
+    </button>
 
 </div>
 
 
-<div class="card">
+<!-- KPI CARDS -->
 
-<h2>3️⃣ Subtitle Editor</h2>
+<div class="cards">
 
-<textarea
-id="subtitleText"
-placeholder="Subtitle will appear here..."></textarea>
+    <div class="card">
 
-<br>
+        <div class="card-label">
+            TOTAL ROWS
+        </div>
 
-<button onclick="previewSubtitle()">
-👁 Preview Subtitle
-</button>
+        <div class="card-value"
+        id="totalRows">
+            0
+        </div>
 
-<button class="green" onclick="downloadSRT()">
-📥 Download SRT
-</button>
+        <div class="card-small">
+            Records
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-label">
+            TOTAL COLUMNS
+        </div>
+
+        <div class="card-value"
+        id="totalColumns">
+            0
+        </div>
+
+        <div class="card-small">
+            Fields
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-label">
+            NUMERIC FIELDS
+        </div>
+
+        <div class="card-value"
+        id="numericFields">
+            0
+        </div>
+
+        <div class="card-small">
+            Automatic detection
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-label">
+            TEXT FIELDS
+        </div>
+
+        <div class="card-value"
+        id="textFields">
+            0
+        </div>
+
+        <div class="card-small">
+            Categories
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-label">
+            DATE FIELDS
+        </div>
+
+        <div class="card-value"
+        id="dateFields">
+            0
+        </div>
+
+        <div class="card-small">
+            Time series
+        </div>
+
+    </div>
 
 </div>
 
 
-<div class="card">
+<!-- MAIN CHARTS -->
 
-<h2>4️⃣ Video + Subtitle</h2>
+<div class="analysis">
 
-<div class="subtitle-box"
-id="subtitlePreview">
+    <div class="panel">
 
-Subtitle preview will appear here.
+        <h3>📊 Automatic Data Analysis</h3>
+
+        <div class="chart-box">
+            <canvas id="mainChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <h3>📈 Numeric Analysis</h3>
+
+        <div class="chart-box">
+            <canvas id="numericChart"></canvas>
+        </div>
+
+    </div>
 
 </div>
 
-<br>
 
-<button
-class="green"
-onclick="exportVideo()">
+<!-- COLUMN ANALYSIS -->
 
-🎬 Export Video With Subtitle
-
-</button>
-
-</div>
-
-
-<div class="card">
-
-<h2>📊 Status</h2>
+<h2 class="section-title">
+    🔍 Automatic Field Analysis
+</h2>
 
 <div
-class="status"
-id="status">
+    class="column-grid"
+    id="columnGrid">
 
-Ready.
+    <div class="empty">
+        Upload Excel to analyze fields
+    </div>
 
 </div>
 
+
+<!-- TABLE -->
+
+<div class="table-panel">
+
+    <div class="table-header">
+
+        <h2>📋 Complete Data</h2>
+
+        <span
+        class="badge"
+        id="recordBadge">
+            0 Records
+        </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table id="dataTable">
+
+            <thead></thead>
+
+            <tbody></tbody>
+
+        </table>
+
+
+        <div
+        class="empty"
+        id="tableEmpty">
+
+            <div class="empty-icon">
+                📂
+            </div>
+
+            Upload Excel file to see your data
+
+        </div>
+
+    </div>
+
 </div>
+
 
 </div>
 
 
 <script>
 
-let videoFile = null;
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+let originalData = [];
+
+let filteredData = [];
+
+let columns = [];
+
+let mainChart = null;
+
+let numericChart = null;
 
 
-/* ============================
-   VIDEO UPLOAD
-============================ */
+/* =========================================
+   FILE INPUT
+========================================= */
 
-document
-.getElementById("videoInput")
-.addEventListener("change",function(){
+const fileInput =
+document.getElementById("fileInput");
 
-    videoFile = this.files[0];
 
-    if(!videoFile){
-        return;
+fileInput.addEventListener(
+"change",
+function(){
+
+    const file =
+    this.files[0];
+
+    if(file){
+
+        readExcel(file);
+
     }
-
-    let video =
-        document.getElementById("videoPreview");
-
-    video.src =
-        URL.createObjectURL(videoFile);
-
-    video.style.display =
-        "block";
-
-    setStatus(
-        "Video loaded successfully."
-    );
 
 });
 
 
-/* ============================
-   STATUS
-============================ */
+/* =========================================
+   DRAG & DROP
+========================================= */
 
-function setStatus(text){
-
-    document.getElementById("status")
-    .innerText = text;
-
-}
+const uploadArea =
+document.getElementById("uploadArea");
 
 
-/* ============================
-   GENERATE SUBTITLE
-============================ */
+uploadArea.addEventListener(
+"dragover",
+function(e){
 
-async function generateSubtitle(){
+    e.preventDefault();
 
-    if(!videoFile){
+    uploadArea.classList.add("drag");
 
-        alert(
-            "Please upload a video first."
-        );
-
-        return;
-    }
+});
 
 
-    setStatus(
-        "Generating subtitles..."
-    );
+uploadArea.addEventListener(
+"dragleave",
+function(){
+
+    uploadArea.classList.remove("drag");
+
+});
 
 
-    /*
-      IMPORTANT:
+uploadArea.addEventListener(
+"drop",
+function(e){
 
-      Real speech-to-text ke liye
-      backend/API required hai.
+    e.preventDefault();
 
-      Yahan API request connect
-      karni hogi.
-    */
+    uploadArea.classList.remove("drag");
 
+    const file =
+    e.dataTransfer.files[0];
 
-    document.getElementById(
-        "subtitleText"
-    ).value =
+    if(file){
 
-`1
-00:00:00,000 --> 00:00:05,000
-Your subtitle will appear here.
-
-2
-00:00:05,000 --> 00:00:10,000
-Speech-to-text service required.`;
-
-
-    setStatus(
-        "Subtitle generated."
-    );
-
-}
-
-
-/* ============================
-   TRANSLATE
-============================ */
-
-async function translateSubtitle(){
-
-    let text =
-        document.getElementById(
-            "subtitleText"
-        ).value;
-
-
-    if(!text.trim()){
-
-        alert(
-            "First generate subtitles."
-        );
-
-        return;
+        readExcel(file);
 
     }
 
-
-    setStatus(
-        "Translating subtitles to Hindi..."
-    );
+});
 
 
-    /*
-       Real translation API
-       yahan connect hogi.
-    */
+/* =========================================
+   READ EXCEL
+========================================= */
+
+function readExcel(file){
+
+    const reader =
+    new FileReader();
 
 
-    let translated =
-        text
-        .replace(
-            "Your subtitle will appear here.",
-            "आपका सबटाइटल यहाँ दिखाई देगा।"
-        )
-        .replace(
-            "Speech-to-text service required.",
-            "स्पीच से टेक्स्ट बनाने की सेवा आवश्यक है।"
-        );
+    reader.onload =
+    function(e){
+
+        try{
+
+            const workbook =
+            XLSX.read(
+                new Uint8Array(e.target.result),
+                {
+                    type:"array",
+                    cellDates:true
+                }
+            );
 
 
-    document.getElementById(
-        "subtitleText"
-    ).value =
-        translated;
+            const sheet =
+            workbook.Sheets[
+                workbook.SheetNames[0]
+            ];
 
 
-    setStatus(
-        "Hindi translation completed."
-    );
-
-}
-
-
-/* ============================
-   PREVIEW
-============================ */
-
-function previewSubtitle(){
-
-    let text =
-        document.getElementById(
-            "subtitleText"
-        ).value;
+            originalData =
+            XLSX.utils.sheet_to_json(
+                sheet,
+                {
+                    defval:""
+                }
+            );
 
 
-    document.getElementById(
-        "subtitlePreview"
-    ).innerText =
-        text;
+            if(
+                !originalData ||
+                originalData.length === 0
+            ){
 
-}
+                alert(
+                    "Excel file me data nahi mila."
+                );
 
+                return;
 
-/* ============================
-   DOWNLOAD SRT
-============================ */
-
-function downloadSRT(){
-
-    let text =
-        document.getElementById(
-            "subtitleText"
-        ).value;
-
-
-    if(!text.trim()){
-
-        alert(
-            "Subtitle empty hai."
-        );
-
-        return;
-    }
-
-
-    let blob =
-        new Blob(
-            [text],
-            {
-                type:"text/plain;charset=utf-8"
             }
-        );
 
 
-    let url =
-        URL.createObjectURL(blob);
+            prepareData();
+
+        }
+
+        catch(error){
+
+            console.error(error);
+
+            alert(
+                "Excel file read nahi ho saki."
+            );
+
+        }
+
+    };
 
 
-    let a =
-        document.createElement("a");
-
-
-    a.href = url;
-
-    a.download =
-        "Hindi_Subtitles.srt";
-
-
-    a.click();
-
-
-    URL.revokeObjectURL(url);
+    reader.readAsArrayBuffer(file);
 
 }
 
 
-/* ============================
-   EXPORT VIDEO
-============================ */
+/* =========================================
+   PREPARE DATA
+========================================= */
 
-async function exportVideo(){
+function prepareData(){
 
-    if(!videoFile){
+    columns =
+    Object.keys(
+        originalData[0]
+    );
 
-        alert(
-            "Please upload video."
-        );
 
-        return;
+    filteredData =
+    [...originalData];
+
+
+    detectFields();
+
+    createColumnFilters();
+
+    updateDashboard();
+
+}
+
+
+/* =========================================
+   DETECT FIELD TYPES
+========================================= */
+
+function getColumnType(column){
+
+    const values =
+    originalData
+    .map(row => row[column])
+    .filter(v =>
+        v !== "" &&
+        v !== null &&
+        v !== undefined
+    );
+
+
+    if(values.length === 0){
+
+        return "text";
+
     }
 
 
-    /*
-      Browser mein final MP4
-      subtitle burn karne ke liye
-      FFmpeg.wasm use karna hoga.
+    let dateCount = 0;
 
-      Is function ko FFmpeg integration
-      ke saath connect karna hoga.
-    */
+    let numberCount = 0;
 
 
-    setStatus(
-        "Video rendering requires FFmpeg."
+    values.forEach(value => {
+
+        if(value instanceof Date){
+
+            dateCount++;
+
+            return;
+
+        }
+
+
+        if(
+            typeof value === "number"
+        ){
+
+            numberCount++;
+
+            return;
+
+        }
+
+
+        const str =
+        String(value).trim();
+
+
+        if(
+            /^-?\d+(\.\d+)?$/.test(str)
+        ){
+
+            numberCount++;
+
+        }
+
+
+        if(
+            !isNaN(Date.parse(str)) &&
+            /[-/]/.test(str)
+        ){
+
+            dateCount++;
+
+        }
+
+    });
+
+
+    if(
+        dateCount / values.length >= .7
+    ){
+
+        return "date";
+
+    }
+
+
+    if(
+        numberCount / values.length >= .7
+    ){
+
+        return "number";
+
+    }
+
+
+    return "text";
+
+}
+
+
+/* =========================================
+   DETECT ALL
+========================================= */
+
+function detectFields(){
+
+    let numeric = 0;
+
+    let text = 0;
+
+    let dates = 0;
+
+
+    columns.forEach(column => {
+
+        const type =
+        getColumnType(column);
+
+
+        if(type === "number")
+            numeric++;
+
+
+        if(type === "text")
+            text++;
+
+
+        if(type === "date")
+            dates++;
+
+    });
+
+
+    document.getElementById(
+        "totalRows"
+    ).textContent =
+    filteredData.length.toLocaleString();
+
+
+    document.getElementById(
+        "totalColumns"
+    ).textContent =
+    columns.length;
+
+
+    document.getElementById(
+        "numericFields"
+    ).textContent =
+    numeric;
+
+
+    document.getElementById(
+        "textFields"
+    ).textContent =
+    text;
+
+
+    document.getElementById(
+        "dateFields"
+    ).textContent =
+    dates;
+
+}
+
+
+/* =========================================
+   CREATE FILTERS
+========================================= */
+
+function createColumnFilters(){
+
+    const columnSelect =
+    document.getElementById(
+        "columnSelect"
     );
 
 
-    alert(
-        "Next step: FFmpeg integration add karein. Isse Hindi subtitles video ke andar permanently burn honge."
+    const chartColumn =
+    document.getElementById(
+        "chartColumn"
     );
+
+
+    columnSelect.innerHTML =
+    `<option value="">
+        All Columns
+    </option>`;
+
+
+    chartColumn.innerHTML =
+    `<option value="">
+        Auto Chart
+    </option>`;
+
+
+    columns.forEach(column => {
+
+        const option =
+        document.createElement("option");
+
+
+        option.value = column;
+
+        option.textContent = column;
+
+
+        columnSelect.appendChild(
+            option.cloneNode(true)
+        );
+
+
+        chartColumn.appendChild(
+            option
+        );
+
+    });
+
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+document.getElementById(
+"searchBox"
+).addEventListener(
+"input",
+applyFilters
+);
+
+
+document.getElementById(
+"columnSelect"
+).addEventListener(
+"change",
+applyFilters
+);
+
+
+document.getElementById(
+"chartColumn"
+).addEventListener(
+"change",
+function(){
+
+    renderMainChart();
+
+});
+
+
+function applyFilters(){
+
+    const search =
+    document.getElementById(
+        "searchBox"
+    ).value
+    .toLowerCase()
+    .trim();
+
+
+    const selectedColumn =
+    document.getElementById(
+        "columnSelect"
+    ).value;
+
+
+    filteredData =
+    originalData.filter(row => {
+
+
+        if(!search)
+            return true;
+
+
+        if(selectedColumn){
+
+            return String(
+                row[selectedColumn] ?? ""
+            )
+            .toLowerCase()
+            .includes(search);
+
+        }
+
+
+        return Object.values(row)
+        .some(value =>
+            String(value ?? "")
+            .toLowerCase()
+            .includes(search)
+        );
+
+    });
+
+
+    updateDashboard();
+
+}
+
+
+/* =========================================
+   UPDATE DASHBOARD
+========================================= */
+
+function updateDashboard(){
+
+    document.getElementById(
+        "totalRows"
+    ).textContent =
+    filteredData.length.toLocaleString();
+
+
+    document.getElementById(
+        "recordBadge"
+    ).textContent =
+    filteredData.length.toLocaleString()
+    + " Records";
+
+
+    renderTable();
+
+    renderColumnCards();
+
+    renderMainChart();
+
+    renderNumericChart();
+
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+function renderTable(){
+
+    const table =
+    document.getElementById(
+        "dataTable"
+    );
+
+
+    const thead =
+    table.querySelector("thead");
+
+
+    const tbody =
+    table.querySelector("tbody");
+
+
+    const empty =
+    document.getElementById(
+        "tableEmpty"
+    );
+
+
+    thead.innerHTML = "";
+
+    tbody.innerHTML = "";
+
+
+    if(
+        filteredData.length === 0
+    ){
+
+        empty.style.display =
+        "block";
+
+        return;
+
+    }
+
+
+    empty.style.display =
+    "none";
+
+
+    let header =
+    "<tr>";
+
+
+    columns.forEach(column => {
+
+        header +=
+        `<th>${escapeHTML(column)}</th>`;
+
+    });
+
+
+    header += "</tr>";
+
+
+    thead.innerHTML =
+    header;
+
+
+    filteredData.forEach(row => {
+
+        let tr = "<tr>";
+
+
+        columns.forEach(column => {
+
+            let value =
+            row[column];
+
+
+            if(
+                value instanceof Date
+            ){
+
+                value =
+                value.toLocaleDateString();
+
+            }
+
+
+            tr +=
+            `<td>
+                ${escapeHTML(
+                    String(value ?? "")
+                )}
+            </td>`;
+
+        });
+
+
+        tr += "</tr>";
+
+
+        tbody.insertAdjacentHTML(
+            "beforeend",
+            tr
+        );
+
+    });
+
+}
+
+
+/* =========================================
+   COLUMN CARDS
+========================================= */
+
+function renderColumnCards(){
+
+    const container =
+    document.getElementById(
+        "columnGrid"
+    );
+
+
+    container.innerHTML = "";
+
+
+    if(columns.length === 0){
+
+        container.innerHTML =
+        `<div class="empty">
+            No fields found
+        </div>`;
+
+        return;
+
+    }
+
+
+    columns.forEach(column => {
+
+        const type =
+        getColumnType(column);
+
+
+        const values =
+        filteredData
+        .map(row => row[column])
+        .filter(v =>
+            v !== "" &&
+            v !== null &&
+            v !== undefined
+        );
+
+
+        const unique =
+        new Set(
+            values.map(v =>
+                String(v)
+            )
+        ).size;
+
+
+        let card =
+        document.createElement(
+            "div"
+        );
+
+
+        card.className =
+        "column-card";
+
+
+        let content = "";
+
+
+        if(type === "number"){
+
+            const nums =
+            values.map(toNumber)
+            .filter(n => !isNaN(n));
+
+
+            const sum =
+            nums.reduce(
+                (a,b) => a+b,
+                0
+            );
+
+
+            const avg =
+            nums.length
+            ? sum / nums.length
+            : 0;
+
+
+            const min =
+            nums.length
+            ? Math.min(...nums)
+            : 0;
+
+
+            const max =
+            nums.length
+            ? Math.max(...nums)
+            : 0;
+
+
+            content = `
+
+                <h3>🔢 ${escapeHTML(column)}</h3>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            TYPE
+                        </div>
+                        <div class="stat-value">
+                            NUMBER
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            COUNT
+                        </div>
+                        <div class="stat-value">
+                            ${nums.length}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            SUM
+                        </div>
+                        <div class="stat-value">
+                            ${formatNumber(sum)}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            AVERAGE
+                        </div>
+                        <div class="stat-value">
+                            ${formatNumber(avg)}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            MIN
+                        </div>
+                        <div class="stat-value">
+                            ${formatNumber(min)}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            MAX
+                        </div>
+                        <div class="stat-value">
+                            ${formatNumber(max)}
+                        </div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        else if(type === "date"){
+
+            content = `
+
+                <h3>📅 ${escapeHTML(column)}</h3>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            TYPE
+                        </div>
+                        <div class="stat-value">
+                            DATE
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            RECORDS
+                        </div>
+                        <div class="stat-value">
+                            ${values.length}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            UNIQUE DATES
+                        </div>
+                        <div class="stat-value">
+                            ${unique}
+                        </div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        else{
+
+            content = `
+
+                <h3>🔤 ${escapeHTML(column)}</h3>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            TYPE
+                        </div>
+                        <div class="stat-value">
+                            TEXT
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            RECORDS
+                        </div>
+                        <div class="stat-value">
+                            ${values.length}
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">
+                            UNIQUE
+                        </div>
+                        <div class="stat-value">
+                            ${unique}
+                        </div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        card.innerHTML =
+        content;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================
+   MAIN CHART
+========================================= */
+
+function renderMainChart(){
+
+    const canvas =
+    document.getElementById(
+        "mainChart"
+    );
+
+
+    if(mainChart)
+        mainChart.destroy();
+
+
+    if(
+        filteredData.length === 0
+    )
+        return;
+
+
+    let selected =
+    document.getElementById(
+        "chartColumn"
+    ).value;
+
+
+    if(!selected){
+
+        selected =
+        findBestChartColumn();
+
+    }
+
+
+    if(!selected)
+        return;
+
+
+    const type =
+    getColumnType(selected);
+
+
+    let labels = [];
+
+    let data = [];
+
+
+    if(type === "number"){
+
+        const nums =
+        filteredData
+        .map(row =>
+            toNumber(row[selected])
+        )
+        .filter(n => !isNaN(n));
+
+
+        labels =
+        nums.map(
+            (_,i) => i + 1
+        );
+
+
+        data = nums;
+
+
+        mainChart =
+        new Chart(canvas,{
+
+            type:"line",
+
+            data:{
+                labels:labels,
+
+                datasets:[{
+
+                    label:selected,
+
+                    data:data,
+
+                    tension:.35,
+
+                    fill:true
+
+                }]
+
+            },
+
+            options:{
+                responsive:true,
+                maintainAspectRatio:false
+            }
+
+        });
+
+    }
+
+
+    else{
+
+        const counts = {};
+
+
+        filteredData.forEach(row => {
+
+            let value =
+            row[selected];
+
+
+            if(
+                value instanceof Date
+            ){
+
+                value =
+                value.toLocaleDateString();
+
+            }
+
+
+            value =
+            String(
+                value ?? "Blank"
+            );
+
+
+            counts[value] =
+            (counts[value] || 0) + 1;
+
+        });
+
+
+        const sorted =
+        Object.entries(counts)
+        .sort((a,b) =>
+            b[1]-a[1]
+        )
+        .slice(0,15);
+
+
+        labels =
+        sorted.map(x => x[0]);
+
+
+        data =
+        sorted.map(x => x[1]);
+
+
+        mainChart =
+        new Chart(canvas,{
+
+            type:"bar",
+
+            data:{
+
+                labels:labels,
+
+                datasets:[{
+
+                    label:selected,
+
+                    data:data
+
+                }]
+
+            },
+
+            options:{
+
+                responsive:true,
+
+                maintainAspectRatio:false,
+
+                plugins:{
+
+                    legend:{
+                        display:false
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+}
+
+
+/* =========================================
+   BEST CHART COLUMN
+========================================= */
+
+function findBestChartColumn(){
+
+    const dateColumn =
+    columns.find(
+        c => getColumnType(c) === "date"
+    );
+
+
+    if(dateColumn)
+        return dateColumn;
+
+
+    const textColumn =
+    columns.find(
+        c => getColumnType(c) === "text"
+    );
+
+
+    if(textColumn)
+        return textColumn;
+
+
+    return columns[0];
+
+}
+
+
+/* =========================================
+   NUMERIC CHART
+========================================= */
+
+function renderNumericChart(){
+
+    const canvas =
+    document.getElementById(
+        "numericChart"
+    );
+
+
+    if(numericChart)
+        numericChart.destroy();
+
+
+    const numericColumns =
+    columns.filter(
+        c => getColumnType(c) === "number"
+    );
+
+
+    if(
+        numericColumns.length === 0
+    )
+        return;
+
+
+    const labels =
+    numericColumns;
+
+
+    const values =
+    numericColumns.map(column => {
+
+        return filteredData
+        .map(row =>
+            toNumber(row[column])
+        )
+        .filter(n => !isNaN(n))
+        .reduce(
+            (a,b) => a+b,
+            0
+        );
+
+    });
+
+
+    numericChart =
+    new Chart(canvas,{
+
+        type:"bar",
+
+        data:{
+
+            labels:labels,
+
+            datasets:[{
+
+                label:"Total",
+
+                data:values
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            plugins:{
+
+                legend:{
+                    display:false
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   NUMBER CONVERSION
+========================================= */
+
+function toNumber(value){
+
+    if(
+        typeof value === "number"
+    )
+        return value;
+
+
+    if(value === null)
+        return NaN;
+
+
+    const str =
+    String(value)
+    .replace(/,/g,"")
+    .replace(/[^\d.-]/g,"");
+
+
+    return Number(str);
+
+}
+
+
+/* =========================================
+   FORMAT NUMBER
+========================================= */
+
+function formatNumber(number){
+
+    if(
+        !isFinite(number)
+    )
+        return "0";
+
+
+    return Number(number)
+    .toLocaleString(
+        undefined,
+        {
+            maximumFractionDigits:2
+        }
+    );
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+function resetDashboard(){
+
+    document.getElementById(
+        "searchBox"
+    ).value = "";
+
+
+    document.getElementById(
+        "columnSelect"
+    ).value = "";
+
+
+    document.getElementById(
+        "chartColumn"
+    ).value = "";
+
+
+    filteredData =
+    [...originalData];
+
+
+    updateDashboard();
+
+}
+
+
+/* =========================================
+   DOWNLOAD EXCEL
+========================================= */
+
+function downloadExcel(){
+
+    if(
+        filteredData.length === 0
+    ){
+
+        alert(
+            "Pehle Excel upload karo."
+        );
+
+        return;
+
+    }
+
+
+    const worksheet =
+    XLSX.utils.json_to_sheet(
+        filteredData
+    );
+
+
+    const workbook =
+    XLSX.utils.book_new();
+
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Filtered Data"
+    );
+
+
+    XLSX.writeFile(
+        workbook,
+        "Dashboard_Filtered_Data.xlsx"
+    );
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHTML(value){
+
+    return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 
 }
 
